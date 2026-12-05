@@ -630,7 +630,9 @@ def stacked_chart(rows, houses, *, grow: bool = False) -> str:
             parts.append(
                 f"<rect class='bar {house_color(h)}' x='{x:.2f}' "
                 f"y='{base - acc:.2f}' width='{bw:.2f}' "
-                f"height='{max(0.6, bh - 1.5):.2f}' style='--i:{idx}' data-col='{idx}'>"
+                f"height='{max(0.6, bh - 1.5):.2f}' style='--i:{idx}' data-col='{idx}' "
+                # data-h/n/s: el filtro multicasa de la portada re-apila en JS.
+                f"data-h='{esc(h)}' data-n='{v:.2f}' data-s='{esc(short_house(h))} {esc(money(v))}'>"
                 f"<title>{esc(y)}, {esc(HOUSE_LABELS.get(h, h))}: {esc(eur(v))}</title></rect>"
             )
         parts.append(
@@ -648,7 +650,7 @@ def house_legend(houses: list[str]) -> str:
     # Se recorren TODAS las casas: un zip() con una lista corta de colores
     # dejaria fuera de la leyenda a las que sobren, y en silencio.
     return "<div class='legend'>" + "".join(
-        f"<span class='key'><i class='{house_color(h)}'></i>"
+        f"<span class='key' data-h='{esc(h)}'><i class='{house_color(h)}'></i>"
         f"{esc(HOUSE_LABELS.get(h, h))}</span>"
         for h in houses
     ) + "</div>"
@@ -899,6 +901,14 @@ details>summary::-webkit-details-marker{display:none}
   background:none;color:var(--ink);font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
 .dl:hover{background:var(--raised)}
 .dl small{display:block;color:var(--ink-soft);font-size:.76rem}
+/* Casas de la portada: chips multiseleccion. Ninguna marcada = todas. */
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 0;min-width:0}
+.controls label.chip{flex:0 0 auto;flex-direction:row;align-items:center;min-height:40px;padding:0 14px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);
+  font-size:.88rem;cursor:pointer;position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 
 /* Totalizador */
 .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -1885,6 +1895,54 @@ def house_home(rep: dict, slug: str) -> str:
     return f"<div data-home='{esc(slug)}' hidden>{hero}<div class='rail'>{kpis}</div></div>"
 
 
+def multi_home(by_yh: list[dict], houses: list[str]) -> str:
+    """Portada de VARIAS casas a la vez. Las combinaciones crecen como 2^n, asi
+    que no se pintan todas: va el apilado completo y el JS esconde y re-apila
+    las casas no elegidas y suma las cifras desde HOME (home_data)."""
+    if len(houses) < 3:
+        return ""  # con 2 casas, marcar las dos es la portada global
+    hero = chart_card(
+        stacked_chart(by_yh, houses, grow=True) + house_legend(houses),
+        "", "", cls="hero",
+        extra="<p class='kpi-n' id='hm-undated'></p>",
+    )
+    cards = [("hm-sold", "Lotes vendidos"), ("hm-avg", "Precio medio"),
+             ("hm-est", "Superan la estimación"), ("hm-auc", "Subastas")]
+    kpis = "".join(
+        f"<article class='kpi'><span class='kpi-l'>{esc(k)}</span>"
+        f"<span class='kpi-v' id='{i}'></span><span class='kpi-n' id='{i}-n'></span></article>"
+        for i, k in cards
+    )
+    return f"<div data-home='*' hidden>{hero}<div class='rail'>{kpis}</div></div>"
+
+
+def home_data(rep: dict) -> dict:
+    """Cifras por casa y por anio-casa para sumar en el navegador (filtro
+    multicasa) y para el CSV de la portada. Solo euros: es lo unico sumable."""
+    est = {e.get("house_slug"): e for e in (rep.get("estimate_accuracy") or {}).get("by_house", [])}
+    auctions: dict[str, int] = {}
+    for a in rep.get("by_auction", []):
+        auctions[a.get("house_slug")] = auctions.get(a.get("house_slug"), 0) + 1
+    return {
+        "ph": PLOT_H,
+        "houses": {
+            h["house_slug"]: {
+                "label": HOUSE_LABELS.get(h["house_slug"], h["house_slug"]),
+                "sold": h.get("lots_sold") or 0, "offered": h.get("lots_offered") or 0,
+                "rev": h.get("revenue_eur") or 0, "auctions": auctions.get(h["house_slug"], 0),
+                "above": (est.get(h["house_slug"]) or {}).get("above") or 0,
+                "est": (est.get(h["house_slug"]) or {}).get("total") or 0,
+            }
+            for h in rep.get("by_house", [])
+        },
+        "years": [
+            {"h": r.get("house_slug"), "y": str(r.get("year")), "offered": r.get("lots_offered") or 0,
+             "sold": r.get("lots_sold") or 0, "rev": r.get("revenue_eur") or 0}
+            for r in rep.get("by_year_by_house", [])
+        ],
+    }
+
+
 def build_summary(rep: dict, span: str, dek: str, houses: list[str]) -> str:
     s = rep["summary"]
     by_yh, undated = _dated(rep.get("by_year_by_house", []))
@@ -1901,11 +1959,13 @@ def build_summary(rep: dict, span: str, dek: str, houses: list[str]) -> str:
         ),
     )
     picker = (
-        "<div class='controls'><label>Casa<select id='home-house'>"
-        "<option value=''>Todas las casas</option>"
-        + "".join(f"<option value='{esc(h)}'>{esc(HOUSE_LABELS.get(h, h))}</option>"
-                  for h in houses)
-        + "</select></label></div>"
+        "<div class='controls'><div class='chips' id='home-house' role='group' "
+        "aria-label='Casas (ninguna marcada = todas)'>"
+        + "".join(f"<label class='chip'><input type='checkbox' value='{esc(h)}'>"
+                  f"{esc(short_house(h))}</label>" for h in houses)
+        + "</div>"
+        f"<button type='button' class='btn' id='home-dl' aria-label='Descargar en CSV'>"
+        f"{ICON_DL}<span>CSV</span></button></div>"
     ) if houses else ""
     return (
         "<h1 class='large'>Qué se vende, a quién y por cuánto</h1>"
@@ -1918,6 +1978,7 @@ def build_summary(rep: dict, span: str, dek: str, houses: list[str]) -> str:
         # Una portada por casa, pintada en Python y oculta: el JS solo cambia
         # cual se ve, asi las cifras salen del mismo formateador que la global.
         + "".join(house_home(rep, h) for h in houses)
+        + multi_home(by_yh, houses)
         + build_flags(rep.get("quality_flags", []))
         + "<div class='box-notes'>"
         + notes(
@@ -2600,13 +2661,100 @@ JS = r"""
     sheet.addEventListener('click', function (ev) { if (ev.target === sheet) sheet.close(); });
   })();
 
-  // --- Filtro por casa de la portada: ensenia el bloque de esa casa --------
+  // --- Filtro de casas de la portada (multiseleccion) + CSV -----------------
+  // Ninguna o todas: la portada global. Una: su bloque pintado en Python (trae
+  // su moneda). Varias: el bloque '*', que se suma aqui desde HOME.
   (function () {
-    var sel = document.getElementById('home-house');
-    if (!sel) return;
+    var box = document.getElementById('home-house');
+    if (!box || typeof HOME !== 'object') return;
+    var checks = [].slice.call(box.querySelectorAll('input'));
     var blocks = [].slice.call(document.querySelectorAll('[data-home]'));
-    sel.addEventListener('change', function () {
-      blocks.forEach(function (b) { b.hidden = b.dataset.home !== sel.value; });
+    var multi = document.querySelector("[data-home='*']");
+    function all() { return checks.map(function (c) { return c.value; }); }
+    function chosen() {
+      var on = checks.filter(function (c) { return c.checked; })
+        .map(function (c) { return c.value; });
+      return on.length === checks.length ? [] : on;
+    }
+    function pc(a, b) { return b ? (a / b * 100).toFixed(1).replace('.', ',') + '%' : '—'; }
+    function restack(svg, on) {
+      var base = +svg.dataset.base, cols = {}, top = 0, c;
+      [].slice.call(svg.querySelectorAll('rect.bar')).forEach(function (r) {
+        (cols[r.dataset.col] = cols[r.dataset.col] || []).push(r);
+      });
+      function inSel(r) { return on.indexOf(r.dataset.h) >= 0; }
+      for (c in cols) {
+        top = Math.max(top, cols[c].filter(inSel)
+          .reduce(function (s, r) { return s + +r.dataset.n; }, 0));
+      }
+      top = top || 1;
+      for (c in cols) {
+        var acc = 0, tot = 0, parts = [];
+        cols[c].forEach(function (r) {
+          var ok = inSel(r);
+          r.style.display = ok ? '' : 'none';
+          if (!ok) return;
+          var bh = +r.dataset.n / top * HOME.ph;
+          acc += bh; tot += +r.dataset.n; parts.push(r.dataset.s);
+          r.setAttribute('y', (base - acc).toFixed(2));
+          r.setAttribute('height', Math.max(0.6, bh - 1.5).toFixed(2));
+        });
+        var hit = svg.querySelector('.hit[data-col="' + c + '"]');
+        if (hit) { hit.dataset.v = money(tot); hit.dataset.d = parts.join(', '); }
+      }
+    }
+    function fill(on) {
+      var t = {sold: 0, offered: 0, rev: 0, auctions: 0, above: 0, est: 0}, k;
+      on.forEach(function (h) { for (k in t) t[k] += (HOME.houses[h] || {})[k] || 0; });
+      var years = [], undated = 0;
+      HOME.years.forEach(function (r) {
+        if (on.indexOf(r.h) < 0) return;
+        if (/^\d+$/.test(r.y)) years.push(+r.y); else undated += r.rev;
+      });
+      var names = on.map(function (h) { return (HOME.houses[h] || {}).label || h; });
+      var span = years.length ? ' entre ' + Math.min.apply(null, years) + ' y ' +
+        Math.max.apply(null, years) : '';
+      var rv = multi.querySelector('.ro-v'), rl = multi.querySelector('.ro-l');
+      rv.textContent = rv.dataset.d = money(t.rev);
+      rl.textContent = rl.dataset.d = 'Vendido por ' + names.slice(0, -1).join(', ') +
+        ' y ' + names[names.length - 1] + span + ', en ' + miles(t.sold) + ' lotes.';
+      set('hm-undated', undated ? money(undated) + ' corresponden a lotes sin año y no ' +
+          'están en el gráfico; sí en el total.' : '');
+      set('hm-sold', miles(t.sold));
+      set('hm-sold-n', pc(t.sold, t.offered) + ' de ' + miles(t.offered) + ' ofertados');
+      set('hm-avg', t.sold ? unit(t.rev / t.sold) : '—');
+      set('hm-avg-n', 'Por lote vendido, en euros');
+      set('hm-est', pc(t.above, t.est));
+      set('hm-est-n', 'De ' + miles(t.est) + ' lotes con estimación');
+      set('hm-auc', miles(t.auctions));
+      set('hm-auc-n', 'En ' + on.length + ' casas');
+      var svg = multi.querySelector('svg');
+      if (svg) restack(svg, on);
+      [].slice.call(multi.querySelectorAll('.key[data-h]')).forEach(function (k) {
+        k.hidden = on.indexOf(k.dataset.h) < 0;
+      });
+    }
+    box.addEventListener('change', function () {
+      var on = chosen();
+      var key = on.length === 0 ? '' : on.length === 1 ? on[0] : '*';
+      blocks.forEach(function (b) { b.hidden = b.dataset.home !== key; });
+      if (key === '*' && multi) fill(on);
+    });
+    // CSV de la portada: anio x casa de lo elegido (todas si no hay eleccion).
+    var dl = document.getElementById('home-dl');
+    if (dl) dl.addEventListener('click', function () {
+      var on = chosen();
+      var tag = on.length ? on.join('-') : 'todas';
+      if (!on.length) on = all();
+      var rows = HOME.years.filter(function (r) { return on.indexOf(r.h) >= 0; })
+        .map(function (r) {
+          return [(HOME.houses[r.h] || {}).label || r.h, r.y, r.offered, r.sold,
+                  r.offered ? (r.sold / r.offered * 100).toFixed(1) : '', r.rev];
+        });
+      if (!rows.length) { say('No hay filas que descargar.', true); return; }
+      save('resumen-' + slug(tag) + '.csv',
+           csv(['Casa', 'Anio', 'Lotes ofertados', 'Lotes vendidos', 'Tasa venta',
+                'Volumen EUR'], rows), rows.length);
     });
   })();
 
@@ -2752,7 +2900,9 @@ def build(rep: dict, data_version: dict[str, str] | None = None) -> str:
         "</form></div><div class='sheet-body'></div></dialog>"
         "<div class='toast' id='toast' role='status' aria-live='polite'></div>"
         f"<template id='ic-moon'>{ICON_MOON}</template><template id='ic-sun'>{ICON_SUN}</template>"
-        f"<script>var DATA_V = {json.dumps(data_version or {})};{JS}</script></body></html>"
+        f"<script>var DATA_V = {json.dumps(data_version or {})};"
+        f"var HOME = {json.dumps(home_data(rep), ensure_ascii=False).replace('</', '<\\/')};"
+        f"{JS}</script></body></html>"
     )
 
 

@@ -585,5 +585,26 @@ def test_home_has_one_hidden_summary_per_house():
     assert "id='home-house'" in html
     for slug in ("bogota_auctions", "duran_subastas", "zorrilla_subastas", "lefebre_subastas"):
         assert f"<div data-home='{slug}' hidden>" in html
-        assert f"<option value='{slug}'>" in html
+        assert f"<input type='checkbox' value='{slug}'>" in html
     assert "<div data-home=''>" in html
+
+
+def test_home_multi_house_block_and_csv_data():
+    """Varias casas: un bloque '*' que el JS re-apila y suma desde HOME. Cada
+    segmento lleva su casa y su valor, o el re-apilado no tiene de donde leer."""
+    import json
+    rep = _report()
+    rep["by_year_by_house"] = [
+        {"year": "2020", "house_slug": "duran_subastas", "lots_offered": 10, "lots_sold": 4,
+         "revenue_eur": 1000.0},
+        {"year": "2020", "house_slug": "bogota_auctions", "lots_offered": 5, "lots_sold": 5,
+         "revenue_eur": 500.0},
+    ]
+    html = build_artifact.build(rep)
+    assert "<div data-home='*' hidden>" in html
+    assert "id='home-dl'" in html
+    assert re.search(r"<rect class='bar [^']+'[^>]*data-h='duran_subastas' data-n='[\d.]+'", html)
+    home = json.loads(re.search(r"var HOME = (\{.*?\});\n?\(function", html, re.S).group(1))
+    for h in rep["by_house"]:
+        assert home["houses"][h["house_slug"]]["sold"] == h["lots_sold"]
+    assert len(home["years"]) == len(rep["by_year_by_house"])
