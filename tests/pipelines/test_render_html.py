@@ -604,7 +604,24 @@ def test_home_multi_house_block_and_csv_data():
     assert "<div data-home='*' hidden>" in html
     assert "id='home-dl'" in html
     assert re.search(r"<rect class='bar [^']+'[^>]*data-h='duran_subastas' data-n='[\d.]+'", html)
-    home = json.loads(re.search(r"var HOME = (\{.*?\});\n?\(function", html, re.S).group(1))
+    home = json.loads(re.search(r"var HOME = (\{.*?\});var DONUT", html, re.S).group(1))
     for h in rep["by_house"]:
         assert home["houses"][h["house_slug"]]["sold"] == h["lots_sold"]
     assert len(home["years"]) == len(rep["by_year_by_house"])
+
+
+def test_country_donut_counts_each_artist_once_across_houses():
+    """Un artista en dos casas va en UNA fila (pais, mascara): al marcar las dos
+    casas el JS lo cuenta una vez. Pais x casa lo sumaria dos veces."""
+    artists = [
+        {"country_birth": "CO", "country_birth_es": "Colombia",
+         "by_house": {"bogota_auctions": {}, "duran_subastas": {}}},
+        {"country_birth": "ES", "country_birth_es": "España", "by_house": {"duran_subastas": {}}},
+        {"country_birth": None, "by_house": {"bogota_auctions": {}}},
+    ]
+    d = build_artifact.country_donut_data(artists)
+    assert d["houses"] == ["duran_subastas", "bogota_auctions"]  # orden fijo de HOUSE_SERIES
+    assert sorted(d["rows"], key=str) == sorted([["CO", 3, 1], ["ES", 1, 1], [None, 2, 1]], key=str)
+    assert d["top"] == ["CO", "ES"]
+    html = build_artifact.build(_report())
+    assert "var DONUT = " in html

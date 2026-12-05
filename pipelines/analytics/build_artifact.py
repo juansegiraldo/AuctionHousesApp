@@ -821,6 +821,17 @@ svg.scrub{touch-action:pan-y;cursor:crosshair;border-radius:8px}
 .key i.s1{background:var(--s1)} .key i.s2{background:var(--s2)} .key i.s3{background:var(--s3)}
 .key i.s4{background:var(--s4)}
 .key i.none{background:var(--ink-soft);opacity:.4}
+/* Donut de paises por casa: anillos de trazo (un 100% sale sin casos raros). */
+.controls.inline{position:static;margin:0 0 10px}
+.donut{max-width:240px;margin:0 auto}
+/* .chart.donut: gana a .chart .sN{fill}, que rellenaria el disco entero. */
+.chart.donut circle{fill:none;stroke-width:30;transition:opacity .15s;cursor:pointer}
+.donut circle.none{stroke:var(--ink-soft);opacity:.35}
+.donut.scrubbing circle:not(.on){opacity:.32}
+.cd-legend{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 10px;align-items:center;
+  font-size:.86rem;margin:12px 2px 0}
+.cd-legend .n{font-family:var(--num);font-variant-numeric:tabular-nums;text-align:right}
+.cd-legend .p{color:var(--ink-soft);font-family:var(--num);text-align:right}
 
 /* KPIs: carril horizontal en el movil, rejilla en escritorio. */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(9.5rem,46%);gap:10px;
@@ -1731,7 +1742,7 @@ def build_artist_table(artists: list[dict], cov: dict,
 
 def build_country_table(countries: list[dict],
                         country_year: list[dict] | None = None,
-                        gap: int = 0) -> str:
+                        gap: int = 0, donut: str = "") -> str:
     known = [c for c in countries if c.get("country")]
     unknown = next((c for c in countries if not c.get("country")), None)
     if not known:
@@ -1813,6 +1824,7 @@ def build_country_table(countries: list[dict],
     return (
         "<h2 class='large'>De dónde viene el arte</h2>"
         "<p class='lead'>Volumen adjudicado por país de nacimiento del artista.</p>"
+        + donut
         + map_block
         + heat_block
         + "<h3 class='group'>País por país</h3>"
@@ -1831,6 +1843,66 @@ def build_country_table(countries: list[dict],
         "</table>"
         "<p class='empty' id='country-empty' hidden>Ningún país coincide con la búsqueda.</p>"
         f"<div class='box-notes'>{notes(*paras, summary='Cómo leer los países')}</div>"
+    )
+
+
+DONUT_TOP = 5  # paises con color propio; el resto va a "Otros" (gris)
+
+
+def country_donut_data(artists: list[dict]) -> dict:
+    """Artistas por pais de nacimiento, agrupados por (pais, mascara de casas).
+
+    Un artista que vende en dos casas cuenta UNA vez al marcar las dos: por eso
+    no se manda pais x casa (sumaria dos veces) sino la combinacion de casas.
+    Las 5 primeras de color son las del total y NO cambian con el filtro: el
+    color sigue al pais, no a su puesto.
+    """
+    houses = sorted({h for a in artists for h in (a.get("by_house") or {})},
+                    key=lambda h: (list(HOUSE_SERIES).index(h) if h in HOUSE_SERIES else 99, h))
+    bit = {h: 1 << i for i, h in enumerate(houses)}
+    groups: dict[tuple, int] = {}
+    names: dict[str, str] = {}
+    known: dict[str, int] = {}
+    for a in artists:
+        m = sum(bit[h] for h in (a.get("by_house") or {}) if h in bit)
+        if not m:
+            continue
+        code = a.get("country_birth")
+        groups[(code, m)] = groups.get((code, m), 0) + 1
+        if code:
+            names[code] = a.get("country_birth_es") or code
+            known[code] = known.get(code, 0) + 1
+    top = sorted(known, key=lambda c: (-known[c], c))[:DONUT_TOP]
+    return {"houses": houses, "top": top, "names": names,
+            "rows": [[c, m, n] for (c, m), n in groups.items()]}
+
+
+def build_country_donut(data: dict) -> str:
+    """Donut de paises con chips de casas; lo pinta el JS desde DONUT."""
+    if not data.get("rows"):
+        return ""
+    chips = "".join(f"<label class='chip'><input type='checkbox' value='{esc(h)}'>"
+                    f"{esc(short_house(h))}</label>" for h in data["houses"])
+    svg = ("<svg class='chart donut' id='cd-svg' viewBox='0 0 200 200' role='img' "
+           "aria-label='Artistas por país de nacimiento'></svg>")
+    return (
+        "<h3 class='group'>Cuántos artistas de cada país, casa por casa</h3>"
+        "<div class='controls inline'><div class='chips' id='cd-house' role='group' "
+        f"aria-label='Casas (ninguna marcada = todas)'>{chips}</div>"
+        "<button type='button' class='btn' id='cd-dl' aria-label='Descargar en CSV'>"
+        f"{ICON_DL}<span>CSV</span></button></div>"
+        + chart_card(
+            svg, "", "", title="Artistas por país de nacimiento",
+            extra="<div class='cd-legend' id='cd-legend'></div>"
+                  "<p class='kpi-n' id='cd-none'></p>"
+            + notes(
+                "Cuenta <strong>artistas distintos</strong>, no lotes ni dinero: quien vende "
+                "en dos de las casas elegidas cuenta una vez.",
+                "Los artistas sin país en el maestro no entran en el donut (no se reparten "
+                "entre los conocidos); su número va debajo y en el CSV.",
+                CAVEAT_COUNTRY_IS_HOUSE,
+            ),
+        )
     )
 
 
@@ -2758,6 +2830,87 @@ JS = r"""
     });
   })();
 
+  // --- Donut de paises de los artistas, por casas + CSV ---------------------
+  (function () {
+    var box = document.getElementById('cd-house');
+    if (!box || typeof DONUT !== 'object') return;
+    var svg = document.getElementById('cd-svg'), leg = document.getElementById('cd-legend');
+    var card = svg.closest('.card'), rv = card.querySelector('.ro-v'), rl = card.querySelector('.ro-l');
+    var checks = [].slice.call(box.querySelectorAll('input'));
+    var R = 74, C = 2 * Math.PI * R;
+    function chosen() {
+      return checks.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+    }
+    function mask(on) {
+      if (!on.length) return (1 << DONUT.houses.length) - 1;
+      return on.reduce(function (m, h) { return m | (1 << DONUT.houses.indexOf(h)); }, 0);
+    }
+    function tally(m) {
+      var by = {}, none = 0, tot = 0;
+      DONUT.rows.forEach(function (r) {
+        if (!(r[1] & m)) return;
+        if (r[0] === null) { none += r[2]; return; }
+        by[r[0]] = (by[r[0]] || 0) + r[2]; tot += r[2];
+      });
+      return {by: by, none: none, tot: tot};
+    }
+    function pc(n, t) { return t ? (n / t * 100).toFixed(1).replace('.', ',') + '%' : '—'; }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    var base = ['', ''];
+    function rest() { rv.textContent = base[0]; rl.textContent = base[1]; svg.classList.remove('scrubbing'); }
+    function draw() {
+      var on = chosen(), t = tally(mask(on));
+      var parts = DONUT.top.map(function (c, i) {
+        return {name: DONUT.names[c] || c, n: t.by[c] || 0, cls: 's' + i};
+      }).filter(function (p) { return p.n; });
+      var shown = parts.reduce(function (s, p) { return s + p.n; }, 0);
+      var others = Object.keys(t.by).length - parts.length;
+      if (t.tot > shown) parts.push({name: 'Otros (' + others + ' países)', n: t.tot - shown, cls: 'none'});
+      var acc = 0, html = '';
+      parts.forEach(function (p) {
+        var len = p.n / t.tot * C, gap = parts.length > 1 ? Math.min(2, len / 2) : 0;
+        html += "<circle cx='100' cy='100' r='" + R + "' class='" + p.cls + "'" +
+          (p.cls === 'none' ? '' : " style='stroke:var(--" + p.cls + ")'") +
+          " stroke-dasharray='" + (len - gap).toFixed(2) + ' ' + (C - len + gap).toFixed(2) + "'" +
+          " stroke-dashoffset='" + (-acc).toFixed(2) + "' transform='rotate(-90 100 100)'" +
+          " data-v='" + miles(p.n) + ' artistas · ' + pc(p.n, t.tot) + "' data-l='" + esc(p.name) + "'></circle>";
+        acc += len;
+      });
+      svg.innerHTML = html;
+      leg.innerHTML = parts.map(function (p) {
+        return "<span class='key'><i class='" + p.cls + "'></i></span><span>" + esc(p.name) +
+          "</span><span class='n'>" + miles(p.n) + "</span><span class='p'>" + pc(p.n, t.tot) + '</span>';
+      }).join('');
+      var names = on.length ? on.map(function (h) { return (HOME.houses[h] || {}).label || h; }).join(', ')
+                            : 'todas las casas';
+      base = [miles(t.tot) + ' artistas', 'con país conocido, en ' + names + '. Toca un color.'];
+      rest();
+      set('cd-none', t.none ? 'Además, ' + miles(t.none) + ' artistas sin país en el maestro (' +
+          pc(t.none, t.tot + t.none) + ' del total) no están en el gráfico.' : '');
+    }
+    function pick(ev) {
+      var m = ev.target.closest('circle');
+      if (!m) return;
+      [].slice.call(svg.children).forEach(function (c) { c.classList.toggle('on', c === m); });
+      svg.classList.add('scrubbing');
+      rv.textContent = m.dataset.v; rl.textContent = m.dataset.l;
+    }
+    svg.addEventListener('pointerover', pick);
+    svg.addEventListener('click', pick);
+    svg.addEventListener('pointerleave', rest);
+    box.addEventListener('change', draw);
+    draw();
+    document.getElementById('cd-dl').addEventListener('click', function () {
+      var on = chosen(), t = tally(mask(on));
+      var rows = Object.keys(t.by).sort(function (a, b) { return t.by[b] - t.by[a]; })
+        .map(function (c) { return [DONUT.names[c] || c, c, t.by[c], (t.by[c] / t.tot * 100).toFixed(1)]; });
+      if (t.none) rows.push(['Sin país en el maestro', '', t.none, '']);
+      if (!rows.length) { say('No hay filas que descargar.', true); return; }
+      save('paises-artistas-' + slug(on.length ? on.join('-') : 'todas') + '.csv',
+           csv(['Pais', 'Codigo ISO', 'Artistas', '% de los que tienen pais'], rows), rows.length);
+    });
+  })();
+
   // --- Lista de subastas: buscar y filtrar por casa -------------------------
   (function () {
     var list = document.getElementById('auction-list');
@@ -2859,6 +3012,7 @@ def build(rep: dict, data_version: dict[str, str] | None = None) -> str:
         dek = f"{num(s['total_lots'])} lotes de {s['total_houses']} casas, {span}."
 
     houses = house_order(rep.get("by_house", []))
+    donut = country_donut_data(rep.get("by_artist", []))
     screens = {
         "resumen": build_summary(rep, span, dek, houses),
         "mercado": build_market(rep),
@@ -2871,7 +3025,8 @@ def build(rep: dict, data_version: dict[str, str] | None = None) -> str:
                                        rep.get("by_generation") or []),
         "paises": build_country_table(rep.get("by_country", []),
                                       rep.get("by_country_year") or [],
-                                      rep.get("country_lots_below_rank_cutoff") or 0),
+                                      rep.get("country_lots_below_rank_cutoff") or 0,
+                                      donut=build_country_donut(donut)),
     }
     sections = "".join(
         f"<section class='screen' id='{sid}' aria-label='{esc(name)}'>{screens[sid]}</section>"
@@ -2902,6 +3057,7 @@ def build(rep: dict, data_version: dict[str, str] | None = None) -> str:
         f"<template id='ic-moon'>{ICON_MOON}</template><template id='ic-sun'>{ICON_SUN}</template>"
         f"<script>var DATA_V = {json.dumps(data_version or {})};"
         f"var HOME = {json.dumps(home_data(rep), ensure_ascii=False).replace('</', '<\\/')};"
+        f"var DONUT = {json.dumps(donut, ensure_ascii=False).replace('</', '<\\/')};"
         f"{JS}</script></body></html>"
     )
 
