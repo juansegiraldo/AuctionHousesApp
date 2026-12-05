@@ -1877,24 +1877,26 @@ def country_donut_data(artists: list[dict]) -> dict:
             "rows": [[c, m, n] for (c, m), n in groups.items()]}
 
 
-def build_country_donut(data: dict) -> str:
-    """Donut de paises con chips de casas; lo pinta el JS desde DONUT."""
+def build_country_donut(data: dict, p: str = "cd") -> str:
+    """Donut de paises con chips de casas; lo pinta el JS desde DONUT.
+
+    p: prefijo de ids. Va en Paises y en Artistas, cada uno con su filtro."""
     if not data.get("rows"):
         return ""
     chips = "".join(f"<label class='chip'><input type='checkbox' value='{esc(h)}'>"
                     f"{esc(short_house(h))}</label>" for h in data["houses"])
-    svg = ("<svg class='chart donut' id='cd-svg' viewBox='0 0 200 200' role='img' "
+    svg = (f"<svg class='chart donut' id='{p}-svg' viewBox='0 0 200 200' role='img' "
            "aria-label='Artistas por país de nacimiento'></svg>")
     return (
         "<h3 class='group'>Cuántos artistas de cada país, casa por casa</h3>"
-        "<div class='controls inline'><div class='chips' id='cd-house' role='group' "
+        f"<div class='controls inline' data-donut='{p}'><div class='chips' id='{p}-house' role='group' "
         f"aria-label='Casas (ninguna marcada = todas)'>{chips}</div>"
-        "<button type='button' class='btn' id='cd-dl' aria-label='Descargar en CSV'>"
+        f"<button type='button' class='btn' id='{p}-dl' aria-label='Descargar en CSV'>"
         f"{ICON_DL}<span>CSV</span></button></div>"
         + chart_card(
             svg, "", "", title="Artistas por país de nacimiento",
-            extra="<div class='cd-legend' id='cd-legend'></div>"
-                  "<p class='kpi-n' id='cd-none'></p>"
+            extra=f"<div class='cd-legend' id='{p}-legend'></div>"
+                  f"<p class='kpi-n' id='{p}-none'></p>"
             + notes(
                 "Cuenta <strong>artistas distintos</strong>, no lotes ni dinero: quien vende "
                 "en dos de las casas elegidas cuenta una vez.",
@@ -2831,10 +2833,11 @@ JS = r"""
   })();
 
   // --- Donut de paises de los artistas, por casas + CSV ---------------------
-  (function () {
-    var box = document.getElementById('cd-house');
+  [].slice.call(document.querySelectorAll('[data-donut]')).forEach(function (el) {
+    var p = el.dataset.donut;
+    var box = document.getElementById(p + '-house');
     if (!box || typeof DONUT !== 'object') return;
-    var svg = document.getElementById('cd-svg'), leg = document.getElementById('cd-legend');
+    var svg = document.getElementById(p + '-svg'), leg = document.getElementById(p + '-legend');
     var card = svg.closest('.card'), rv = card.querySelector('.ro-v'), rl = card.querySelector('.ro-l');
     var checks = [].slice.call(box.querySelectorAll('input'));
     var R = 74, C = 2 * Math.PI * R;
@@ -2885,7 +2888,7 @@ JS = r"""
                             : 'todas las casas';
       base = [miles(t.tot) + ' artistas', 'con país conocido, en ' + names + '. Toca un color.'];
       rest();
-      set('cd-none', t.none ? 'Además, ' + miles(t.none) + ' artistas sin país en el maestro (' +
+      set(p + '-none', t.none ? 'Además, ' + miles(t.none) + ' artistas sin país en el maestro (' +
           pc(t.none, t.tot + t.none) + ' del total) no están en el gráfico.' : '');
     }
     function pick(ev) {
@@ -2900,7 +2903,7 @@ JS = r"""
     svg.addEventListener('pointerleave', rest);
     box.addEventListener('change', draw);
     draw();
-    document.getElementById('cd-dl').addEventListener('click', function () {
+    document.getElementById(p + '-dl').addEventListener('click', function () {
       var on = chosen(), t = tally(mask(on));
       var rows = Object.keys(t.by).sort(function (a, b) { return t.by[b] - t.by[a]; })
         .map(function (c) { return [DONUT.names[c] || c, c, t.by[c], (t.by[c] / t.tot * 100).toFixed(1)]; });
@@ -2909,7 +2912,7 @@ JS = r"""
       save('paises-artistas-' + slug(on.length ? on.join('-') : 'todas') + '.csv',
            csv(['Pais', 'Codigo ISO', 'Artistas', '% de los que tienen pais'], rows), rows.length);
     });
-  })();
+  });
 
   // --- Lista de subastas: buscar y filtrar por casa -------------------------
   (function () {
@@ -3022,7 +3025,8 @@ def build(rep: dict, data_version: dict[str, str] | None = None) -> str:
         "subastas": build_auction_list(rep.get("by_auction", [])),
         "artistas": build_artist_table(rep.get("by_artist", []),
                                        rep.get("artist_coverage") or {},
-                                       rep.get("by_generation") or []),
+                                       rep.get("by_generation") or [])
+                     + build_country_donut(donut, "ad"),
         "paises": build_country_table(rep.get("by_country", []),
                                       rep.get("by_country_year") or [],
                                       rep.get("country_lots_below_rank_cutoff") or 0,

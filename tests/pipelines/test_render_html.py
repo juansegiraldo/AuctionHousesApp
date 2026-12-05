@@ -610,7 +610,7 @@ def test_home_multi_house_block_and_csv_data():
     assert len(home["years"]) == len(rep["by_year_by_house"])
 
 
-def test_country_donut_counts_each_artist_once_across_houses():
+def test_country_donut_counts_each_artist_once_across_houses(monkeypatch):
     """Un artista en dos casas va en UNA fila (pais, mascara): al marcar las dos
     casas el JS lo cuenta una vez. Pais x casa lo sumaria dos veces."""
     artists = [
@@ -625,3 +625,9 @@ def test_country_donut_counts_each_artist_once_across_houses():
     assert d["top"] == ["CO", "ES"]
     html = build_artifact.build(_report())
     assert "var DONUT = " in html
+    # Va en Paises y en Artistas, cada uno con sus ids: un id repetido haria
+    # que el segundo filtro moviera el primer donut.
+    monkeypatch.setattr(build_artifact, "country_donut_data", lambda _a: d)
+    html = build_artifact.build(_report())
+    for p in ("cd", "ad"):
+        assert html.count(f"id='{p}-svg'") == 1 and f"data-donut='{p}'" in html
