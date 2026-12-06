@@ -12,6 +12,20 @@ artists:
   aliases:
   - WALASSE TING
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q2095915'
+- artist_id: waldemar_sjolander
+  display_name: Waldemar Sjölander
+  country_birth: SE
+  nationalities:
+  - SE
+  birth_year: 1906
+  death_year: 1988
+  attribution_type: autor
+  source: wikidata
+  confidence: medium
+  aliases:
+  - Waldemar Sjölander
+  notes: 'Lote de Morton. Wikidata Q2541403 (escultor, pintor), nacido en Gotemburgo; pais confirmado con la biografia
+    que publica Morton en el lote. Morton publica 1908 (Gotemburgo); Wikidata 1906. Gana la fuente. Fuente: https://www.wikidata.org/wiki/Q2541403'
 - artist_id: waldo_aguiar
   display_name: Waldo Aguiar
   country_birth: ES
@@ -206,12 +220,13 @@ artists:
   attribution_type: autor
   source: wikidata
   confidence: high
-  notes: 'Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
   aliases:
   - Willem Schellinks
   - WILLEM SCHELLINKS
   - Willem SCHELLINKS
-  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q4019900'
+  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q4019900
+    | Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia
+    (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
 - artist_id: willem_van_de_velde_ii
   display_name: Willem van de Velde el Joven
   birth_year: 1633

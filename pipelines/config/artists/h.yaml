@@ -397,10 +397,11 @@ artists:
   attribution_type: autor
   source: wikidata
   confidence: high
-  notes: 'Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
   aliases:
   - Henri van Wyk
-  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q55804863'
+  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q55804863
+    | Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia
+    (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
 - artist_id: henri_verge_sarrat
   display_name: Henri Vergé-Sarrat
   country_birth: BE
@@ -967,6 +968,19 @@ artists:
   aliases:
   - Hugo LONGA
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q16576537'
+- artist_id: hugo_lugo
+  display_name: Hugo Lugo
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1974
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Hugo Lugo
+  notes: 'Lote de Morton. Wikidata Q139070115 (pintor, dibujante), nacido en Sinaloa; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q139070115'
 - artist_id: hugo_martinez
   display_name: Hugo Martínez
   country_birth: CO
