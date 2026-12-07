@@ -1861,20 +1861,29 @@ def country_donut_data(artists: list[dict]) -> dict:
                     key=lambda h: (list(HOUSE_SERIES).index(h) if h in HOUSE_SERIES else 99, h))
     bit = {h: 1 << i for i, h in enumerate(houses)}
     groups: dict[tuple, int] = {}
+    # Ventas EUR por casa de cada grupo: la nota mide la cobertura por dinero,
+    # no solo por personas (el 87% "sin pais" de Bogota es el 8% de lo vendido).
+    revs: dict[tuple, list[float]] = {}
     names: dict[str, str] = {}
     known: dict[str, int] = {}
     for a in artists:
-        m = sum(bit[h] for h in (a.get("by_house") or {}) if h in bit)
+        bh = a.get("by_house") or {}
+        m = sum(bit[h] for h in bh if h in bit)
         if not m:
             continue
         code = a.get("country_birth")
         groups[(code, m)] = groups.get((code, m), 0) + 1
+        r = revs.setdefault((code, m), [0.0] * len(houses))
+        for h, v in bh.items():
+            if h in bit:
+                r[houses.index(h)] += (v or {}).get("revenue_eur") or 0
         if code:
             names[code] = a.get("country_birth_es") or code
             known[code] = known.get(code, 0) + 1
     top = sorted(known, key=lambda c: (-known[c], c))[:DONUT_TOP]
     return {"houses": houses, "top": top, "names": names,
-            "rows": [[c, m, n] for (c, m), n in groups.items()]}
+            "rows": [[c, m, n, [round(x) for x in revs[(c, m)]]]
+                     for (c, m), n in groups.items()]}
 
 
 def build_country_donut(data: dict, p: str = "cd") -> str:
@@ -2849,13 +2858,15 @@ JS = r"""
       return on.reduce(function (m, h) { return m | (1 << DONUT.houses.indexOf(h)); }, 0);
     }
     function tally(m) {
-      var by = {}, none = 0, tot = 0;
+      var by = {}, none = 0, tot = 0, eurK = 0, eurN = 0;
       DONUT.rows.forEach(function (r) {
         if (!(r[1] & m)) return;
-        if (r[0] === null) { none += r[2]; return; }
-        by[r[0]] = (by[r[0]] || 0) + r[2]; tot += r[2];
+        // solo las ventas de las casas marcadas, no todas las del artista
+        var eur = r[3].reduce(function (s, v, i) { return s + (m & (1 << i) ? v : 0); }, 0);
+        if (r[0] === null) { none += r[2]; eurN += eur; return; }
+        by[r[0]] = (by[r[0]] || 0) + r[2]; tot += r[2]; eurK += eur;
       });
-      return {by: by, none: none, tot: tot};
+      return {by: by, none: none, tot: tot, eurK: eurK, eurN: eurN};
     }
     function pc(n, t) { return t ? (n / t * 100).toFixed(1).replace('.', ',') + '%' : '—'; }
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -2888,8 +2899,10 @@ JS = r"""
                             : 'todas las casas';
       base = [miles(t.tot) + ' artistas', 'con país conocido, en ' + names + '. Toca un color.'];
       rest();
-      set(p + '-none', t.none ? 'Además, ' + miles(t.none) + ' artistas sin país en el maestro (' +
-          pc(t.none, t.tot + t.none) + ' del total) no están en el gráfico.' : '');
+      set(p + '-none', t.none ? 'Los artistas con país identificado suman el ' +
+          pc(t.eurK, t.eurK + t.eurN) + ' del dinero vendido. Quedan fuera del gráfico ' +
+          miles(t.none) + ' sin país en el maestro: son el ' + pc(t.none, t.tot + t.none) +
+          ' de los artistas, pero solo el ' + pc(t.eurN, t.eurK + t.eurN) + ' de lo vendido.' : '');
     }
     function pick(ev) {
       var m = ev.target.closest('circle');

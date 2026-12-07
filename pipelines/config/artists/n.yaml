@@ -68,6 +68,19 @@ artists:
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q540953
     Nombre real Carmen Mondragon; la casa y el mercado la nombran Nahui Olin. Nacimiento 1893 segun Wikidata (P569;
     nacida en Tacubaya); Morton publica 1894: gana la fuente, discrepancia anotada.'
+- artist_id: nahum_b_zenil
+  display_name: Nahum B. Zenil
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1947
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Nahum B. Zenil
+  notes: 'Lote de Morton. Wikidata Q6959431 (pintor, artista), nacido en Municipio de Chicontepec; pais confirmado
+    con la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q6959431'
 - artist_id: nam_june_paik
   display_name: Nam June Paik
   country_birth: KR
@@ -561,6 +574,20 @@ artists:
   - Nicolás Megía
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. sin fecha de muerte y nacido hace mas de
     105 anios: falta el dato, no esta vivo. Fuente: https://www.wikidata.org/wiki/Q6042384'
+- artist_id: nicolas_moreno
+  display_name: Nicolás Moreno
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1923
+  death_year: 2012
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Nicolás Moreno
+  notes: 'Lote de Morton. Wikidata Q1987203 (pintor, profesor universitario), nacido en Ciudad de México; pais confirmado
+    con la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q1987203'
 - artist_id: nicolas_ponce
   display_name: Nicolas Ponce
   country_birth: FR

@@ -70,6 +70,20 @@ artists:
     fuente (ni la casa ni Wikidata) registra fallecimiento. Sin este campo el informe escribe ''n. AAAA'' y el lector
     no distingue ''sigue vivo'' de ''falta el dato''.'
   death_status: living
+- artist_id: edgardo_coghlan
+  display_name: Edgardo Coghlan
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1928
+  death_year: 1995
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Edgardo Coghlan
+  notes: 'Lote de Morton. Wikidata Q5337569 (pintor, artista), nacido en Los Mochis; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q5337569'
 - artist_id: edgardo_ribeiro
   display_name: Edgardo Ribeiro
   country_birth: UY
@@ -974,6 +988,19 @@ artists:
     y NINGUNA fuente (ni la casa ni Wikidata) registra fallecimiento. Sin este campo el informe escribe ''n. AAAA''
     y el lector no distingue ''sigue vivo'' de ''falta el dato''.'
   death_status: living
+- artist_id: elena_climent
+  display_name: Elena Climent
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1955
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Elena Climent
+  notes: 'Lote de Morton. Wikidata Q20740283 (pintor, artista), nacido en Ciudad de México; pais confirmado con
+    la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q20740283'
 - artist_id: elena_del_rivero
   display_name: Elena del Rivero
   country_birth: null
@@ -1716,6 +1743,20 @@ artists:
   - Enrique Castells Capurro
   - Enrique CASTELLS CAPURRO
   notes: '16 lotes | casas: zorrilla_subastas'
+- artist_id: enrique_climent
+  display_name: Enrique Climent
+  country_birth: ES
+  nationalities:
+  - ES
+  birth_year: 1897
+  death_year: 1980
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Enrique Climent
+  notes: 'Lote de Morton. Wikidata Q46996968 (pintor, ilustrador), nacido en Valencia; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q46996968'
 - artist_id: enrique_de_soria_santa_cruz
   display_name: Enrique de Soria Santa Cruz
   attribution_type: autor
@@ -1737,6 +1778,20 @@ artists:
   - Enrique Dorda Rodríguez
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. sin pais de nacimiento resoluble: pendiente
     de verificar. Fuente: https://www.wikidata.org/wiki/Q97582877'
+- artist_id: enrique_echeverria
+  display_name: Enrique Echeverría
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1923
+  death_year: 1972
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Enrique Echeverría
+  notes: 'Lote de Morton. Wikidata Q2110455 (pintor), nacido en Ciudad de México; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q2110455'
 - artist_id: enrique_estevan_y_vicente
   display_name: Enrique Estevan y Vicente
   country_birth: ES

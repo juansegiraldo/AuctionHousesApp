@@ -290,6 +290,19 @@ artists:
   - Beatriz Rey Gómez-Guitián
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q61993938'
   death_status: living
+- artist_id: beatriz_zamora
+  display_name: Beatriz Zamora
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1935
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Beatriz Zamora
+  notes: 'Lote de Morton. Wikidata Q16097543 (pintor), nacido en Ciudad de México; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q16097543'
 - artist_id: begona_izquierdo
   display_name: Begoña Izquierdo
   country_birth: ES

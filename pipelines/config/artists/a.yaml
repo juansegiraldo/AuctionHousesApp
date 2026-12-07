@@ -1235,6 +1235,19 @@ artists:
   - Aldo Bahamonde
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q5664419'
   death_status: living
+- artist_id: aldo_chaparro
+  display_name: Aldo Chaparro
+  country_birth: PE
+  nationalities:
+  - PE
+  birth_year: 1965
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Aldo Chaparro
+  notes: 'Lote de Morton. Wikidata Q15880048 (escultor), nacido en Lima; pais confirmado con la biografia que publica
+    Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q15880048'
 - artist_id: aldo_menendez
   display_name: Aldo Menéndez
   country_birth: CU
@@ -1818,6 +1831,20 @@ artists:
     https://8cadiz.es/alfonso-guerra-calle-pintor-arcos/'
   death_status: known
   death_year: 2020
+- artist_id: alfonso_michel
+  display_name: Alfonso Michel
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1897
+  death_year: 1957
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Alfonso Michel
+  notes: 'Lote de Morton. Wikidata Q2644545 (pintor), nacido en Colima; pais confirmado con la biografia que publica
+    Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q2644545'
 - artist_id: alfonso_ortuno
   display_name: Alfonso Ortuño
   country_birth: null
@@ -3641,6 +3668,20 @@ artists:
   - Ángeles Santos
   - Ángeles Santos Torroella
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q2574020'
+- artist_id: angelina_beloff
+  display_name: Angelina Beloff
+  country_birth: RU
+  nationalities:
+  - RU
+  death_year: 1969
+  attribution_type: autor
+  source: wikidata
+  confidence: medium
+  aliases:
+  - Angelina Beloff
+  notes: 'Lote de Morton. Wikidata Q529975 (pintor, escultor), nacido en San Petersburgo; pais confirmado con la
+    biografia que publica Morton en el lote. Wikidata sin anio de nacimiento; Morton publica 1883 (otras fuentes
+    1879): se deja vacio. Fuente: https://www.wikidata.org/wiki/Q529975'
 - artist_id: angiolo_vannetti
   display_name: Angiolo Vannetti
   country_birth: IT
@@ -3869,10 +3910,11 @@ artists:
   attribution_type: autor
   source: wikidata
   confidence: high
-  notes: 'Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
   aliases:
   - Anthonie Van Borssom
-  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q572610'
+  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q572610
+    | Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia
+    (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
 - artist_id: anthonius_leemans
   display_name: Anthonie Leemans
   birth_year: 1631
@@ -4565,6 +4607,21 @@ artists:
   - Antonio Gómez Díaz
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q5698592'
   death_status: living
+- artist_id: antonio_gomez_rodriguez
+  display_name: Antonio Gómez Rodríguez
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1888
+  death_year: 1970
+  attribution_type: autor
+  source: wikidata
+  confidence: medium
+  aliases:
+  - Antonio Gómez Rodríguez
+  notes: 'Lote de Morton. Wikidata Q123589756 (artista), nacido en Municipio de Ecuandureo; pais confirmado con
+    la biografia que publica Morton en el lote. Morton publica ca. 1886; Wikidata 1888. Gana la fuente. Fuente:
+    https://www.wikidata.org/wiki/Q123589756'
 - artist_id: antonio_gonzalez_ares
   display_name: Antonio Gonzalez Ares
   country_birth: null
@@ -5118,6 +5175,20 @@ artists:
   aliases:
   - Antonio Rizzi
   notes: '15 lotes en Silver | fuente: Wikidata; Capitolium Art; Arcadja | Born Cremona, Italy'
+- artist_id: antonio_rodriguez_luna
+  display_name: Antonio Rodríguez Luna
+  country_birth: ES
+  nationalities:
+  - ES
+  birth_year: 1910
+  death_year: 1985
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Antonio Rodríguez Luna
+  notes: 'Lote de Morton. Wikidata Q4776933 (pintor), nacido en 蒙托罗; pais confirmado con la biografia que publica
+    Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q4776933'
 - artist_id: antonio_rodriguez_morey
   display_name: Antonio Rodriguez Morey
   country_birth: ES
@@ -5514,6 +5585,19 @@ artists:
   - ARLES HERRERA
   - Arles Herrera
   notes: '1 lotes en Silver | fuente: FINALL.xlsx hoja Artistas'
+- artist_id: armando_ahuatzi
+  display_name: Armando Ahuatzi
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1950
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Armando Ahuatzi
+  notes: 'Lote de Morton. Wikidata Q4792722 (pintor), nacido en San Pedro Muñoztla; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q4792722'
 - artist_id: armando_cardona_torrandell
   display_name: Armand Cardona Torrandell
   country_birth: ES
@@ -5603,6 +5687,19 @@ artists:
   aliases:
   - ARMANDO REVERON
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q2343025'
+- artist_id: armando_romero
+  display_name: Armando Romero
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1964
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Armando Romero
+  notes: 'Lote de Morton. Wikidata Q4792824 (pintor, escultor), nacido en Ciudad de México; pais confirmado con
+    la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q4792824'
 - artist_id: armando_sendin
   display_name: Armando Sendin
   country_birth: BR

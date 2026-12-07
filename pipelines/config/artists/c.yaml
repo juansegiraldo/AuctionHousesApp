@@ -1547,10 +1547,11 @@ artists:
   attribution_type: autor
   source: wikidata
   confidence: high
-  notes: 'Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
   aliases:
   - César Domela
-  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q2717011'
+  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q2717011
+    | Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia
+    (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
 - artist_id: cesar_fernandez_ardavin
   display_name: Cesar Fernandez Ardavin
   country_birth: ES
@@ -2376,6 +2377,19 @@ artists:
   - CORAZÓN
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Wikidata no declara ocupacion: confirmar
     que es artista antes de fijar. sin pais de nacimiento resoluble: pendiente de verificar. Fuente: https://www.wikidata.org/wiki/Q123200198'
+- artist_id: cordelia_urueta
+  display_name: Cordelia Urueta
+  country_birth: MX
+  nationalities:
+  - MX
+  death_year: 1995
+  attribution_type: autor
+  source: wikidata
+  confidence: medium
+  aliases:
+  - Cordelia Urueta
+  notes: 'Lote de Morton. Wikidata Q1132146 (pintor), nacido en Coyoacán; pais confirmado con la biografia que publica
+    Morton en el lote. Wikidata sin anio de nacimiento; Morton publica 1908: se deja vacio. Fuente: https://www.wikidata.org/wiki/Q1132146'
 - artist_id: coriolano_leudo
   display_name: Coriolano Leudo
   country_birth: null
