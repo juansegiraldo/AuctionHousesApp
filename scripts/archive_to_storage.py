@@ -37,9 +37,17 @@ def main() -> None:
         if len(data) > MAX_BYTES:
             raise SystemExit(f"{rel} comprimido pesa {len(data) / 1e6:.0f} MB, mas que el limite de 50 MB")
         dest = f"{folder}/{path.name}.gz"
-        url = call("auction", {"op": "sign_upload", "path": dest})["signed_url"]
+        try:
+            url = call("auction", {"op": "sign_upload", "path": dest})["signed_url"]
+        except SystemExit as e:
+            # La funcion nunca pisa una copia (upsert false): repetir el mismo dia
+            # deja la de la primera corrida. Para una copia nueva, otro dia.
+            if "-> 409" not in str(e):
+                raise
+            print(f"{rel} -> {dest} ya existe, no se pisa")
+            continue
         req = urllib.request.Request(url, data=data, method="PUT",
-                                     headers={"Content-Type": "application/gzip", "x-upsert": "true"})
+                                     headers={"Content-Type": "application/gzip"})
         with urllib.request.urlopen(req, timeout=600) as resp:
             resp.read()
         print(f"{rel} -> {dest} ({len(data) / 1e6:.1f} MB)")
