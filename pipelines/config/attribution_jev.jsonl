@@ -877,6 +877,7 @@
 {"fold":"arcangel","label":"autor","confidence":0.78,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"arcangel de vestir","label":"anonimo","confidence":0.77,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"arcangel san miguel","label":"autor","confidence":0.79,"model":"jev-1.13.0","date":"2026-10-12"}
+{"fold":"arcangelo ianelli","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"arce","label":"autor","confidence":0.98,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"archenholtz johann wilhelm von","label":"autor","confidence":0.99,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"archipelagi insularum aliquot descrip","label":"no_autor","confidence":0.89,"model":"jev-1.13.0","date":"2026-10-12"}
@@ -1060,6 +1061,7 @@
 {"fold":"augusta cadogan","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-11-09"}
 {"fold":"augusta isabel","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-23"}
 {"fold":"auguste gerard","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
+{"fold":"auguste le moyne","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"auguste serrure","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"augustin alaman","label":"autor","confidence":0.98,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"augustin ubeda","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
@@ -1201,6 +1203,7 @@
 {"fold":"barba jordi","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-11-09"}
 {"fold":"barba juan","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-23"}
 {"fold":"barbadillo manuel","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-23"}
+{"fold":"barbara coleman","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"barbara kaplan","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"barbara kwasiniewska","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"barbara loste","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-25"}
@@ -5911,6 +5914,7 @@
 {"fold":"humberto limon salazar","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-25"}
 {"fold":"humberto oramas","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-25"}
 {"fold":"humberto urban","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-25"}
+{"fold":"humberto valencia chaves","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"humberto valencia chavez colombia 1891 1971","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"humberto zendejas","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"humboldt a de dibujo cook george grabador","label":"autor","confidence":0.96,"model":"jev-1.13.0","date":"2026-10-12"}
@@ -6175,6 +6179,7 @@
 {"fold":"jaguar karolina bebop","label":"autor","confidence":0.94,"model":"jev-1.14.0","date":"2026-10-23"}
 {"fold":"jahr g h g arreglada por pino y hurtado pedro","label":"autor","confidence":0.73,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"jaillot alexis hubert","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
+{"fold":"jaime colson","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"jaime costa tur","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"jaime fernandez gamboa","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"jaime franco colombia 1963","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
@@ -7330,6 +7335,7 @@
 {"fold":"la pautre jean","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"la perla de la america provincia de santa marta","label":"no_autor","confidence":0.96,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"la piedad","label":"no_autor","confidence":0.94,"model":"jev-1.13.0","date":"2026-10-12"}
+{"fold":"la purificacion gregorio vasquez de arce y ceballos","label":"atribuido","confidence":0.62,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"la reforma politica en colombia","label":"no_autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"la rejeneracion periodico politico i de instruccion publica","label":"no_autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"la republica","label":"no_autor","confidence":0.91,"model":"jev-1.14.0","date":"2026-10-23"}
@@ -7735,6 +7741,7 @@
 {"fold":"lola cueto","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-25"}
 {"fold":"lola del castillo","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"lola gomez gil","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
+{"fold":"lolo solevilla","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"lombardia miguel angel","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"londono velez santiago","label":"autor","confidence":0.99,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"londres","label":"autor","confidence":0.63,"model":"jev-1.13.0","date":"2026-10-12"}
@@ -9351,6 +9358,7 @@
 {"fold":"negishi fumiko","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-23"}
 {"fold":"negret rafael","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"negueruela marietta","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-23"}
+{"fold":"nelly sarmiento","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"nelson villalobo","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"nelson william","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-11-09"}
 {"fold":"nelubova anna","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-23"}
@@ -10728,6 +10736,7 @@
 {"fold":"ramon bravo valdes","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"ramon capmany","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"ramon capmany de montaner","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
+{"fold":"ramon carulla","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"ramon catalan","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"ramon cordoba","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"ramon destorrents","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
@@ -11589,6 +11598,7 @@
 {"fold":"santiago ortega","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-25"}
 {"fold":"santiago ortega hernandez","label":"autor","confidence":0.99,"model":"jev-1.14.0","date":"2026-10-25"}
 {"fold":"santiago ramon gil rey","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
+{"fold":"santiago rebolledo","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-12-04"}
 {"fold":"santiago rodriguez del hoyo","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
 {"fold":"santiago rojo","label":"autor","confidence":1.0,"model":"jev-1.14.0","date":"2026-10-25"}
 {"fold":"santiago serrano","label":"autor","confidence":1.0,"model":"jev-1.13.0","date":"2026-10-12"}
