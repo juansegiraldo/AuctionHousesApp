@@ -117,9 +117,18 @@ Deno.serve(async (req: Request) => {
         return json({ rows });
       }
       case "sign_upload": {
+        // El archivo es la copia de respaldo: solo se anade, nunca se pisa. Ruta
+        // fija <YYYY-MM-DD>/<fichero>.gz y upsert false; con upsert true y ruta
+        // libre, quien tuviera el token podia sobrescribir las copias buenas.
+        // auction_des va bajo des/ porque el bucket es el mismo para los dos.
+        if (typeof b.path !== "string" || !/^\d{4}-\d{2}-\d{2}\/[A-Za-z0-9._-]+\.gz$/.test(b.path)) {
+          return json({ error: "ruta no permitida: <YYYY-MM-DD>/<fichero>.gz" }, 400);
+        }
+        const path = schema === "auction_des" ? `des/${b.path}` : b.path;
         const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-        const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(b.path, { upsert: true });
-        if (error) return json({ error: error.message }, 500);
+        const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path, { upsert: false });
+        // 409 y no 500: el cliente reintenta los 5xx, y "ya existe" no se arregla reintentando.
+        if (error) return json({ error: error.message }, /already exists/i.test(error.message) ? 409 : 500);
         return json({ signed_url: data.signedUrl });
       }
       default:
