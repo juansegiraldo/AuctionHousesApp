@@ -211,7 +211,7 @@ def test_promotable_agrees_with_the_promoter():
 
 def test_promotable_ignores_the_auto_promote_flag():
     # auto_promote es un literal False en TODAS las filas del investigador
-    # (lineas 816-817 de artist_master_web_research.py). Leerlo hacia que el
+    # (_base_result() en scripts/artist_research/research.py). Leerlo hacia que el
     # panel dijese "0 promovibles" con cientos de fichas esperando.
     rows = [_matched("Casimiro Sainz", "ES", "pintor")]
     con_flag = _promotable(rows)
