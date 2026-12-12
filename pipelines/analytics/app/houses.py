@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import unicodedata
 
+from pipelines.analytics.app import currency
 from pipelines.analytics.app.charts import house_color
 from pipelines.analytics.app.format import (
     esc,
@@ -53,7 +54,7 @@ def build_houses(houses: list[dict], flags: list[dict] | None = None) -> str:
             f"<div><dt>Lotes</dt><dd>{num(h.get('lots_sold'))} de {num(h.get('lots_offered'))}</dd></div>"
             f"<div><dt>Precio medio</dt><dd>{esc(eur(h.get('avg_sold_price_eur')))}</dd></div>"
             + (f"<div><dt>En {esc(cur)}</dt><dd>{num(h.get('avg_sold_price_native'))}</dd></div>"
-               if cur != "EUR" else "") +
+               if cur != currency.CUR.code else "") +
             "</dl></article>"
         )
     # El titulo se deriva del dato: estuvo escrito como "Las tres casas" cuando
@@ -61,7 +62,7 @@ def build_houses(houses: list[dict], flags: list[dict] | None = None) -> str:
     title = f"Las {_CARDINAL.get(len(cards), len(cards))} casas"
     return (
         f"<h2 class='large'>{esc(title)}</h2>"
-        "<p class='lead'>Cada casa cotiza en su moneda. La cifra grande está en euros, "
+        f"<p class='lead'>Cada casa cotiza en su moneda. La cifra grande está en {currency.CUR.word}, "
         "la única comparable entre casas; debajo, la exacta en su moneda.</p>"
         # La tasa de venta de cada casa se lee aqui: su salvedad tiene que
         # estar al lado, no solo en Resumen.
@@ -92,7 +93,7 @@ def _lot_rows(lots: list[dict], where) -> list[str]:
         )
         if l.get("price_sold"):
             price = f"{num(l['price_sold'])} {esc(l.get('currency') or '')}"
-            if l.get("price_sold_eur") and l.get("currency") != "EUR":
+            if l.get("price_sold_eur") and l.get("currency") != currency.CUR.code:
                 price += f"<span class='sub'>= {esc(eur(l['price_sold_eur']))}</span>"
         else:
             price = "<span class='none'>no vendido</span>"
@@ -132,7 +133,7 @@ def auction_card(a: dict, lots: list[dict]) -> str:
         ("Tasa de venta", pct(st)),
         ("Volumen", esc(eur(a.get("revenue_eur")))),
     ]
-    if cur and cur != "EUR":
+    if cur and cur != currency.CUR.code:
         stats.append((f"En {cur}", num(a.get("revenue_native"))))
     ministats = "".join(
         f"<div class='ministat'><span class='ministat-label'>{esc(k)}</span>"
@@ -177,7 +178,7 @@ def auction_card(a: dict, lots: list[dict]) -> str:
         f"{esc(HOUSE_LABELS.get(slug, slug))} · {esc(_auction_when(a))}</span></div>"
         f"<div class='ministats'>{ministats}</div>"
         + lot_block + bogota
-        + "<p class='caveat'>Los importes en euros usan la tasa del mes de la subasta; "
+        + f"<p class='caveat'>Los importes en {currency.CUR.word} usan la tasa del mes de la subasta; "
           "el precio en la moneda de la casa es el exacto.</p>"
         "</div>"
     )

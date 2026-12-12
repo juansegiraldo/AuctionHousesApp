@@ -22,6 +22,13 @@
   });
   label();
 
+  // --- Moneda: cada una es otra pagina; se lleva la pestania abierta --------
+  var curNav = document.getElementById('cur');
+  if (curNav) curNav.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (a) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+  });
+
   // --- Formatos ----------------------------------------------------------
   // Se pliegan los acentos para que buscar "tapies" encuentre "Tàpies".
   function fold(s) {
@@ -37,13 +44,17 @@
   }
   // Mismo formato que money() en Python: la cabecera la escribe Python y la
   // reanima este script.
+  // CUR lo escribe Python (app/currency.py): index.html en euros, usd.html en
+  // dolares. Si falta (un build viejo), euros.
+  var C = (typeof CUR === 'object' && CUR) || {code: 'EUR', sym: ' €', big: ' M€',
+                                              kilo: ' k€', word: 'euros', cards: 'cards'};
   function money(v) {
-    if (v >= 1e6) return nf.format(Math.round(v / 1e4) / 100) + ' M€';
-    if (v >= 1e4) return miles(Math.round(v / 1e3)) + ' k€';
-    return miles(Math.round(v)) + ' €';
+    if (v >= 1e6) return nf.format(Math.round(v / 1e4) / 100) + C.big;
+    if (v >= 1e4) return miles(Math.round(v / 1e3)) + C.kilo;
+    return miles(Math.round(v)) + C.sym;
   }
   // El precio medio es un importe unitario: "11 k€" esconde si son 11.000 o 11.400.
-  function unit(v) { return v >= 1e6 ? money(v) : miles(Math.round(v)) + ' €'; }
+  function unit(v) { return v >= 1e6 ? money(v) : miles(Math.round(v)) + C.sym; }
   function set(id, t) { var e = document.getElementById(id); if (e) e.textContent = t; }
 
   // --- Datos bajo demanda ------------------------------------------------
@@ -63,7 +74,7 @@
   }
   var cardsP = null, lotsP = null;
   function cards() {
-    return cardsP || (cardsP = loadJSON(dataUrl('cards')).catch(function (e) {
+    return cardsP || (cardsP = loadJSON(dataUrl(C.cards)).catch(function (e) {
       cardsP = null; throw e;
     }));
   }
@@ -337,12 +348,12 @@
   }
 
   var LOT_HEAD = ['Artista', 'Pais', 'Casa', 'Subasta', 'Fecha', 'Lote', 'Titulo',
-                  'Estado', 'Vendido', 'Precio', 'Moneda', 'Precio EUR', 'URL',
+                  'Estado', 'Vendido', 'Precio', 'Moneda', 'Precio EUR', 'Precio USD', 'URL',
                   'Clave artista'];
   function lotLine(l) {
     return [l.artist_name, l.country, l.house_slug, l.auction_id, l.auction_start_date,
             l.lot_number, l.lot_title, l.status, l.sold ? 'si' : 'no', l.price_sold,
-            l.currency, l.price_sold_eur, l.lot_url, l.artist_key];
+            l.currency, l.price_sold_eur, l.price_sold_usd, l.lot_url, l.artist_key];
   }
 
   // --- Listas filtrables -------------------------------------------------
@@ -389,7 +400,7 @@
           miles(+h.offered) + '</span>';
         row.cells[3].textContent = +h.offered
           ? (h.sold / h.offered * 100).toFixed(1).replace('.', ',') + '%' : '—';
-        row.cells[4].textContent = miles(Math.round(+h.revenue)) + ' €';
+        row.cells[4].textContent = miles(Math.round(+h.revenue)) + C.sym;
       } else {
         row.cells[2].innerHTML = a.c2; row.cells[3].innerHTML = a.c3;
         row.cells[4].innerHTML = a.c4;
@@ -557,7 +568,7 @@
     dlView: 'artist-dl-view', dlLots: 'artist-dl-lots', prefix: 'artistas',
     viewHead: ['Artista', 'Pais nacimiento', 'Nacimiento', 'Muerte',
                'Nacionalidades', 'Lotes vendidos',
-               'Lotes ofertados', 'Tasa venta', 'Volumen EUR', 'Record EUR'],
+               'Lotes ofertados', 'Tasa venta', 'Volumen ' + C.code, 'Record ' + C.code],
     viewLine: function (row) {
       return [row.cells[1].querySelector('.name').textContent,
               row.dataset.country === '__none__' ? '' : row.dataset.country,
@@ -580,7 +591,7 @@
           rate: 'c-rate', revenue: 'c-revenue'},
     dlView: 'country-dl-view', dlLots: 'country-dl-lots', prefix: 'paises',
     viewHead: ['Pais', 'Artistas', 'Lotes vendidos', 'Lotes ofertados', 'Tasa venta',
-               'Volumen EUR', 'Artista destacado'],
+               'Volumen ' + C.code, 'Artista destacado'],
     viewLine: function (row) {
       return [row.cells[1].querySelector('.name').textContent, row.dataset.artists,
               row.dataset.sold, row.dataset.offered, rate(row),
@@ -680,7 +691,7 @@
       set('hm-sold', miles(t.sold));
       set('hm-sold-n', pc(t.sold, t.offered) + ' de ' + miles(t.offered) + ' ofertados');
       set('hm-avg', t.sold ? unit(t.rev / t.sold) : '—');
-      set('hm-avg-n', 'Por lote vendido, en euros');
+      set('hm-avg-n', 'Por lote vendido, en ' + C.word);
       set('hm-est', pc(t.above, t.est));
       set('hm-est-n', 'De ' + miles(t.est) + ' lotes con estimación');
       set('hm-auc', miles(t.auctions));
@@ -711,7 +722,7 @@
       if (!rows.length) { say('No hay filas que descargar.', true); return; }
       save('resumen-' + slug(tag) + '.csv',
            csv(['Casa', 'Anio', 'Lotes ofertados', 'Lotes vendidos', 'Tasa venta',
-                'Volumen EUR'], rows), rows.length);
+                'Volumen ' + C.code], rows), rows.length);
     });
   })();
 

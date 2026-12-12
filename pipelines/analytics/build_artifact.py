@@ -8,7 +8,9 @@ como Artifact de Claude (CSP que bloquea todo host externo) que servido desde
 Vercel o cualquier hosting estatico.
 
 Salida (data/gold/app/):
-  - index.html  la app: CSS, JS y graficos SVG inline. Ligera a proposito.
+  - index.html  la app en euros: CSS, JS y graficos SVG inline. Ligera a proposito.
+  - usd.html    la misma app en dolares (+ cards_usd.json). Dos paginas y no un
+                interruptor: ver pipelines/analytics/app/currency.py.
   - lots.json   detalle lote a lote para el CSV de "Lotes". Se pide al abrir
                 el menu de descargas, no al cargar: son ~7 MB que el 99% de
                 las visitas desde el movil no necesitan.
@@ -36,6 +38,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from pipelines.analytics.app import currency
 from pipelines.analytics.render_html import pack_lot_details
 from scraping.common.atomic import atomic_write
 
@@ -82,13 +85,23 @@ def load_jsonl(path: Path) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def build(rep: dict, data_version: dict[str, str] | None = None) -> str:
-    """index.html completo. Sin datos de lotes inline: van en lots.json/cards.json.
+def build(rep: dict, data_version: dict[str, str] | None = None,
+          cur: currency.Currency = currency.EUR) -> str:
+    """index.html (o usd.html) completo. Sin datos de lotes inline: van en
+    lots.json/cards.json.
 
     data_version: huella del contenido de cada JSON ({"cards": ..., "lots": ...}).
     Va en la URL del fetch para que un dato nuevo no se lea de una copia vieja
     de la cache del navegador (ver write_app).
+
+    cur: moneda de la pagina. `rep` llega siempre como lo escribe report_gold
+    (con las gemelas _usd); aqui se elige la vista.
     """
+    with currency.using(cur):
+        return _build(currency.view(rep, cur), data_version, cur)
+
+
+def _build(rep: dict, data_version: dict[str, str] | None, cur: currency.Currency) -> str:
     s = rep["summary"]
     dist = rep.get("price_distribution") or {}
     years = [r["year"] for r in rep.get("by_year", []) if str(r.get("year", "")).isdigit()]
@@ -141,6 +154,7 @@ def build(rep: dict, data_version: dict[str, str] | None = None) -> str:
         f"<style>{CSS}</style></head><body>"
         "<div class='app'>"
         f"<header class='bar'><span class='brand'>{ICON_GAVEL}Mercado del arte</span>"
+        f"{cur_switch(cur)}"
         f"<button type='button' class='icon-btn' id='theme' aria-label='Modo oscuro'>{ICON_MOON}</button>"
         "</header>"
         f"<main>{sections}</main></div>"
@@ -152,28 +166,49 @@ def build(rep: dict, data_version: dict[str, str] | None = None) -> str:
         "<div class='toast' id='toast' role='status' aria-live='polite'></div>"
         f"<template id='ic-moon'>{ICON_MOON}</template><template id='ic-sun'>{ICON_SUN}</template>"
         f"<script>var DATA_V = {json.dumps(data_version or {})};"
+        f"var CUR = {json.dumps(cur.js(), ensure_ascii=False)};"
         f"var HOME = {json.dumps(home_data(rep), ensure_ascii=False).replace('</', '<\\/')};"
         f"var DONUT = {json.dumps(donut, ensure_ascii=False).replace('</', '<\\/')};"
         f"{JS}</script></body></html>"
     )
 
 
+def cur_switch(cur: currency.Currency) -> str:
+    """EUR | USD en la cabecera. Cada moneda es otra pagina: el enlace lleva
+    a la otra y app.js le pega la pestania abierta (#artistas...)."""
+    links = "".join(
+        f"<a aria-current='page'>{c.code}</a>" if c is cur
+        else f"<a href='{c.page}' aria-label='Ver en {c.word}'>{c.code}</a>"
+        for c in (currency.EUR, currency.USD)
+    )
+    return f"<nav class='cur' id='cur' aria-label='Moneda'>{links}</nav>"
+
+
+def _dump(obj) -> bytes:
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
 def write_app(rep: dict, details: list[dict], out: Path) -> None:
-    """Escribe los tres ficheros. Los JSON primero: index.html lleva su huella."""
+    """Escribe las dos paginas y sus JSON. Los JSON primero: cada pagina lleva su huella.
+
+    lots.json es uno solo (trae Precio EUR y Precio USD); las fichas de artista
+    se pintan en Python con importes, asi que hay unas por moneda.
+    """
     out.mkdir(parents=True, exist_ok=True)
-    payloads = {
-        "lots": json.dumps(pack_lot_details(details), ensure_ascii=False, separators=(",", ":")),
-        "cards": json.dumps(build_cards(rep, details), ensure_ascii=False, separators=(",", ":")),
-    }
-    versions = {}
-    for name, text in payloads.items():
-        data = text.encode("utf-8")
+
+    def put(name: str, data: bytes) -> str:
         # Atomico: la app publicada nunca sirve un JSON a medias.
         with atomic_write(out / f"{name}.json") as f:
             f.write(data)
-        versions[name] = hashlib.sha256(data).hexdigest()[:12]
-    with atomic_write(out / "index.html", "w", encoding="utf-8") as f:
-        f.write(build(rep, versions))
+        return hashlib.sha256(data).hexdigest()[:12]
+
+    lots_v = put("lots", _dump(pack_lot_details(details)))
+    for cur in (currency.EUR, currency.USD):
+        with currency.using(cur):
+            cards = build_cards(currency.view(rep, cur), currency.view(details, cur))
+        versions = {"lots": lots_v, cur.cards: put(cur.cards, _dump(cards))}
+        with atomic_write(out / cur.page, "w", encoding="utf-8") as f:
+            f.write(build(rep, versions, cur))
 
 
 def main() -> None:
@@ -199,7 +234,7 @@ def main() -> None:
     details = load_jsonl(details_path)
 
     write_app(rep, details, args.out)
-    for name in ("index.html", "cards.json", "lots.json"):
+    for name in ("index.html", "usd.html", "cards.json", "cards_usd.json", "lots.json"):
         size = (args.out / name).stat().st_size / 1024
         print(f"[app] {args.out / name}  ({size:,.0f} KB)")
     print(f"[app] {len(details):,} lotes de detalle. Sirvela con: "

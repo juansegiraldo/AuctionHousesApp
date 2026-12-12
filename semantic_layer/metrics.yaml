@@ -34,6 +34,24 @@ metrics:
       La tasa es la media del mes de la subasta, no la de hoy. Los lotes sin
       fecha usable caen a la tasa estatica y se cuentan en quality_flags.
 
+  # Lo que pinta usd.html. Lote a lote con la tasa del MISMO mes:
+  # nativo x tasa_a_EUR[moneda][mes] / tasa_a_EUR[USD][mes]. NO es
+  # revenue_eur por un factor: cada lote tiene su mes.
+  - name: revenue_usd
+    expression: sum(price_sold * fx_rate_to_eur(currency, auction_month) / fx_rate_to_eur('USD', auction_month))
+    source: gold.agg_house_metrics
+    grain: [house, auction, time]
+    notes: >
+      Zorrilla (USD) entra sin convertir. Tiene mas fallback que revenue_eur:
+      un lote EUR sin fecha es exacto en euros pero no tiene mes para pasarlo a
+      dolares, asi que va con la tasa estatica y se cuenta en quality_flags
+      (fx_historical.fx_fallback_lots_usd).
+
+  - name: avg_sold_price_usd
+    expression: revenue_usd / nullif(lots_sold, 0)
+    source: gold.agg_house_metrics
+    grain: [house, time]
+
   - name: avg_sold_price_native
     expression: revenue_native / nullif(lots_sold, 0)
     source: gold.agg_house_metrics

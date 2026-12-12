@@ -70,6 +70,9 @@ LOT_DETAIL_COLUMNS = (
     # Es la clave real de cruce ficha-lotes; el fold del nombre agrupa a dos
     # personas distintas que se llaman igual (los dos Francisco Toledo).
     "artist_key",
+    # Tambien al final, por la misma razon: lots.json es uno para index.html y
+    # usd.html, y el CSV de lotes trae las dos conversiones.
+    "price_sold_usd",
 )
 
 

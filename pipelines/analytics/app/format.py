@@ -1,8 +1,12 @@
-"""Formato de cifras y texto de la app: escapado HTML, miles, euros, porcentajes y notas plegables."""
+"""Formato de cifras y texto de la app: escapado HTML, miles, importes, porcentajes y notas plegables.
+
+Los importes llevan el simbolo de la moneda que se esta pintando (app/currency.py)."""
 
 from __future__ import annotations
 
 import html
+
+from pipelines.analytics.app import currency
 
 from pipelines.analytics.render_html import HOUSE_LABELS
 
@@ -19,7 +23,7 @@ def eur(v, decimals: int = 0) -> str:
     if v is None:
         return "—"
     s = f"{v:,.{decimals}f}".replace(",", "@").replace(".", ",").replace("@", ".")
-    return s + " €"
+    return s + currency.CUR.sym
 
 
 def pct(v, decimals: int = 1) -> str:
@@ -33,10 +37,10 @@ def money(v) -> str:
         return "—"
     if v >= 1e6:
         s = f"{round(v / 1e4) / 100:.2f}".rstrip("0").rstrip(".")
-        return s.replace(".", ",") + " M€"
+        return s.replace(".", ",") + currency.CUR.big
     if v >= 1e4:
-        return num(round(v / 1e3)) + " k€"
-    return num(round(v)) + " €"
+        return num(round(v / 1e3)) + currency.CUR.kilo
+    return num(round(v)) + currency.CUR.sym
 
 
 def short_house(slug: str) -> str:
