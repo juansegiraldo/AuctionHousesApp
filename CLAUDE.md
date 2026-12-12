@@ -376,7 +376,9 @@ adding artists.
 1.0`), sorting each into `verified` / `needs_web` / `needs_review` / `ambiguous` and writing the
 versioned queue to `pipelines/config/artist_review/`. `scripts/artist_master_web_research.py` then
 researches every `needs_web` fold in Wikidata, writing an evidence journal with `auto_promote:
-false`; `scripts/artist_master_promote.py` turns only the unambiguous evidence into YAML entries
+false` (since 2026-12-12 the script is only the CLI; its code lives in
+`scripts/artist_research/` — `jsonl_store`, `wikidata_client`, `wikidata_claims`, `research` —
+and the script re-exports every name, because the test loads it by file path); `scripts/artist_master_promote.py` turns only the unambiguous evidence into YAML entries
 for a human to paste. **None of the three ever writes to `pipelines/config/artists/`.** A fold left
 in `needs_web` is a visible gap with its flag set — which is the point, not a shortfall.
 - **Wikidata cannot close the long tail, and that is a measured result, not a missing feature.**
@@ -624,7 +626,7 @@ Don't rediscover these; they're documented in [ESTADO.md](ESTADO.md) too:
 - **Wikidata's P17 made Amsterdam French** (fixed 2026-11-08). Amsterdam lists France (1810-1813,
   current ISO code) next to the Netherlands (preferred rank, but `NL` deprecated), and the
   deprecated fallback lost to France: Lucebert, César Domela, Schellinks and 5 more were `FR`.
-  `_current_country_iso()` now keeps only `preferred` P17 statements when any exist; the 8
+  `_current_country_iso()` (`scripts/artist_research/wikidata_claims.py`) now keeps only `preferred` P17 statements when any exist; the 8
   entries were corrected with a note.
 - **Bogotá 2026 looked thin because it was never ingested**, not because sales fell: 9 auctions
   were scraped on 2026-10-12/13 after that day's Bronze run. Now 11 auctions, 1,714 lots, 4,513 M

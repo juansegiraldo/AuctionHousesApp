@@ -261,7 +261,7 @@ def _promotable(research: Iterable[Mapping[str, Any]]) -> int:
     """Fichas que el promotor aceptaria hoy.
 
     NO cuenta ``auto_promote``: el investigador lo escribe como literal ``False``
-    en TODAS sus filas (lineas 816-817 de artist_master_web_research.py), asi que
+    en TODAS sus filas (_base_result() en scripts/artist_research/research.py), asi que
     leer ese campo daba "0 promovibles" mientras el promotor reportaba 819. Un
     literal no es un juicio.
 
