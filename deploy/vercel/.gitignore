@@ -1,0 +1,7 @@
+# La app es dato generado (data/gold/app): se copia aquí solo al publicar.
+public/
+.vercel/
+node_modules/
+
+.vercel
+.env*
