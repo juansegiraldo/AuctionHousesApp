@@ -231,7 +231,15 @@ Data flows one direction through `data/`, and each stage reads the previous laye
    `data/gold/app/`. The Plotly report (`analytics_report.html`) was retired: two renderers of the
    same data kept diverging. `render_html.py` survives only as the home of the shared pieces the
    app imports (`HOUSE_LABELS`, `HOUSE_COUNTRY`, `MONTH_LABELS`, `_rank_selection`,
-   `pack_lot_details`). Things that look odd but are load-bearing:
+   `pack_lot_details`). Since 2026-12-12 `build_artifact.py` is only the entry point (`build`,
+   `write_app`, `main`); the pieces live in `pipelines/analytics/app/`, one job each — `format`
+   (number/text formatting), `charts` (SVG + fixed house colours), `world_map`, `ui` (icons,
+   tabs, warnings panel; loads `templates/app.css` and `templates/app.js`), and one file per tab
+   group: `summary` (Resumen, Mercado), `houses` (Casas, Subastas), `artists` (Artistas +
+   `cards.json`), `countries` (Países + donut). `build_artifact` re-exports every name, so
+   `build_artifact.<name>` still works — but **monkeypatch a constant in the module that reads
+   it** (`app.artists.ARTIST_LIMIT`), not in `build_artifact`. Things that look odd but are
+   load-bearing:
    - **No CDN, ever.** An Artifact's CSP blocks every external host, and the same folder must
      deploy unchanged to Vercel. Charts are **SVG generated in Python**, and the fonts are system
      stacks (`ui-rounded` for numbers).
