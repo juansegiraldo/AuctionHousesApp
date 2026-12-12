@@ -3785,6 +3785,20 @@ artists:
   - Miguel Cabrera
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. habia varios homonimos y se desempato porque
     solo uno nacio en 1695, el anio que publica la casa. Fuente: https://www.wikidata.org/wiki/Q527206'
+- artist_id: miguel_castro_lenero
+  display_name: Miguel Castro Leñero
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1956
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Miguel Castro Leñero
+  notes: 'Lote de Morton. Wikidata Q6014109 (pintor), nacido en Ciudad de México; pais confirmado con la biografia
+    que publica Morton en el lote. Wikidata tiene dos items del mismo pintor (1956); se usa el que trae lugar de
+    nacimiento. Fuente: https://www.wikidata.org/wiki/Q6014109'
 - artist_id: miguel_covarrubias
   display_name: Miguel Covarrubias
   country_birth: MX
@@ -4683,9 +4697,9 @@ artists:
   aliases:
   - Myra Landau
   notes: 'Nacida en Bucarest (P19, 1926-12-05), muerta en 2018-07-14; ciudadania mexicana (P27). Fuente: https://www.wikidata.org/wiki/Q6948116
-    | retrospectiva del MUAC-UNAM: https://muac.unam.mx/exposicion/myra-landau | casas: morton_subastas, que
-    publica las mismas fechas (Bucarest, Rumania, 1926 - Paises Bajos, 2018). Nacida fuera de Mexico; obra y mercado
-    mexicanos. El pais es el de NACIMIENTO.'
+    | retrospectiva del MUAC-UNAM: https://muac.unam.mx/exposicion/myra-landau | casas: morton_subastas, que publica
+    las mismas fechas (Bucarest, Rumania, 1926 - Paises Bajos, 2018). Nacida fuera de Mexico; obra y mercado mexicanos.
+    El pais es el de NACIMIENTO.'
 - artist_id: myrna_baez
   display_name: Myrna Baez
   country_birth: PR

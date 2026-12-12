@@ -60,6 +60,20 @@ artists:
   - Gabriel Carriat-Rolant
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Wikidata no declara ocupacion: confirmar
     que es artista antes de fijar. sin pais de nacimiento resoluble: pendiente de verificar. Fuente: https://www.wikidata.org/wiki/Q134709733'
+- artist_id: gabriel_fernandez_ledesma
+  display_name: Gabriel Fernández Ledesma
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1900
+  death_year: 1983
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Gabriel Fernández Ledesma
+  notes: 'Lote de Morton. Wikidata Q1489201 (pintor, grabador), nacido en Aguascalientes; pais confirmado con la
+    biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q1489201'
 - artist_id: gabriel_largacha
   display_name: Gabriel Largacha
   attribution_type: autor
@@ -69,6 +83,19 @@ artists:
   - GABRIEL LARGACHA
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. sin pais de nacimiento resoluble: pendiente
     de verificar. Fuente: https://www.wikidata.org/wiki/Q125242766'
+- artist_id: gabriel_macotela
+  display_name: Gabriel Macotela
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1954
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Gabriel Macotela
+  notes: 'Lote de Morton. Wikidata Q18223319 (pintor, escultor), nacido en Guadalajara; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q18223319'
 - artist_id: gabriel_morcillo
   display_name: Gabriel Morcillo
   country_birth: ES
@@ -786,10 +813,11 @@ artists:
   attribution_type: autor
   source: wikidata
   confidence: high
-  notes: 'Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
   aliases:
   - Gerardus Hendriks
-  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q21464294'
+  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q21464294
+    | Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia
+    (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
 - artist_id: gerlinde_beck
   display_name: Gerlinde Beck
   country_birth: DE
@@ -889,6 +917,20 @@ artists:
   aliases:
   - Getulio Alviani
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q325200'
+- artist_id: gilberto_aceves_navarro
+  display_name: Gilberto Aceves Navarro
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1931
+  death_year: 2019
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Gilberto Aceves Navarro
+  notes: 'Lote de Morton. Wikidata Q1524106 (pintor, profesor universitario), nacido en Ciudad de México; pais confirmado
+    con la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q1524106'
 - artist_id: gillis_mostaert
   display_name: Gillis Mostaert
   country_birth: NL
@@ -1790,6 +1832,19 @@ artists:
   - Gustave de BREANSKI
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. sin pais de nacimiento resoluble: pendiente
     de verificar. Fuente: https://www.wikidata.org/wiki/Q21289050'
+- artist_id: gustavo_aceves
+  display_name: Gustavo Aceves
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1957
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Gustavo Aceves
+  notes: 'Lote de Morton. Wikidata Q122781786 (escultor), nacido en Ciudad de México; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q122781786'
 - artist_id: gustavo_alamon
   display_name: Gustavo Alamón
   country_birth: UY

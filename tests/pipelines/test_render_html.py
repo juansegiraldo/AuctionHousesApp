@@ -615,13 +615,16 @@ def test_country_donut_counts_each_artist_once_across_houses(monkeypatch):
     casas el JS lo cuenta una vez. Pais x casa lo sumaria dos veces."""
     artists = [
         {"country_birth": "CO", "country_birth_es": "Colombia",
-         "by_house": {"bogota_auctions": {}, "duran_subastas": {}}},
-        {"country_birth": "ES", "country_birth_es": "España", "by_house": {"duran_subastas": {}}},
+         "by_house": {"bogota_auctions": {"revenue_eur": 100}, "duran_subastas": {"revenue_eur": 30}}},
+        {"country_birth": "ES", "country_birth_es": "España",
+         "by_house": {"duran_subastas": {"revenue_eur": 50}}},
         {"country_birth": None, "by_house": {"bogota_auctions": {}}},
     ]
     d = build_artifact.country_donut_data(artists)
     assert d["houses"] == ["duran_subastas", "bogota_auctions"]  # orden fijo de HOUSE_SERIES
-    assert sorted(d["rows"], key=str) == sorted([["CO", 3, 1], ["ES", 1, 1], [None, 2, 1]], key=str)
+    # ventas por casa en el orden de houses: la nota mide cobertura por dinero
+    assert sorted(d["rows"], key=str) == sorted(
+        [["CO", 3, 1, [30, 100]], ["ES", 1, 1, [50, 0]], [None, 2, 1, [0, 0]]], key=str)
     assert d["top"] == ["CO", "ES"]
     html = build_artifact.build(_report())
     assert "var DONUT = " in html

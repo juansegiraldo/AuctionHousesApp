@@ -188,6 +188,21 @@ artists:
   - CANOGAR, RAFAEL
   notes: '166 lotes | casas: bogota_auctions, duran_subastas'
   death_status: living
+- artist_id: rafael_cauduro
+  display_name: Rafael Cauduro
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1950
+  death_year: 2022
+  attribution_type: autor
+  source: wikidata
+  confidence: medium
+  aliases:
+  - Rafael Cauduro
+  notes: 'Lote de Morton. Wikidata Q109311963 (muralista, pintor), nacido en Ciudad de México; pais confirmado con
+    la biografia que publica Morton en el lote. Wikidata tiene dos items (Q109311963 con muerte 2022, Q6097154 sin
+    ella); Morton tambien publica 2022. Fuente: https://www.wikidata.org/wiki/Q109311963'
 - artist_id: rafael_cidoncha
   display_name: Rafael Cidoncha
   country_birth: ES
@@ -1861,6 +1876,19 @@ artists:
   aliases:
   - RICARDO PASCALE
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q6108403'
+- artist_id: ricardo_regazzoni
+  display_name: Ricardo Regazzoni
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1942
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Ricardo Regazzoni
+  notes: 'Lote de Morton. Wikidata Q27786583 (escultor), nacido en Ciudad de México; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q27786583'
 - artist_id: ricardo_rendon
   display_name: Ricardo Rendón
   country_birth: CO
@@ -2079,6 +2107,20 @@ artists:
   - Rilo Chmielorz
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q95207823'
   death_status: living
+- artist_id: rina_lazo
+  display_name: Rina Lazo
+  country_birth: GT
+  nationalities:
+  - GT
+  birth_year: 1923
+  death_year: 2019
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Rina Lazo
+  notes: 'Lote de Morton. Wikidata Q2153294 (pintor, muralista), nacido en Ciudad de Guatemala; pais confirmado
+    con la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q2153294'
 - artist_id: rinaldo_paluzzi
   display_name: Rinaldo Paluzzi
   country_birth: US
@@ -2290,6 +2332,20 @@ artists:
   - Roberto Castellanos
   - Roberto CASTELLANOS
   notes: '9 lotes | casas: zorrilla_subastas'
+- artist_id: roberto_cortazar
+  display_name: Roberto Cortázar
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1962
+  attribution_type: autor
+  source: wikidata
+  confidence: medium
+  aliases:
+  - Roberto Cortázar
+  notes: 'Lote de Morton. Wikidata Q7351653 (pintor, artista), nacido en Ciudad de México; pais confirmado con la
+    biografia que publica Morton en el lote. Morton dice Tapachula, Chiapas; Wikidata Ciudad de México. Mexico en
+    ambos. Fuente: https://www.wikidata.org/wiki/Q7351653'
 - artist_id: roberto_crippa
   display_name: Roberto Crippa
   country_birth: IT
@@ -2675,6 +2731,20 @@ artists:
   - ROGELIO POLESELLO
   notes: '2 lotes | casas: lefebre_subastas | nacido en Buenos Aires en 1939 y fallecido en 2014; fechas coincidentes
     con Silver. Fuente: https://malba.org.ar/evento/rogelio-polesello/'
+- artist_id: roger_von_gunten
+  display_name: Roger von Gunten
+  country_birth: CH
+  nationalities:
+  - CH
+  birth_year: 1933
+  death_year: 2026
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Roger von Gunten
+  notes: 'Lote de Morton. Wikidata Q6111078 (escultor, pintor), nacido en Zúrich; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q6111078'
 - artist_id: rolando_campos
   display_name: Rolando Campos
   birth_year: 1947

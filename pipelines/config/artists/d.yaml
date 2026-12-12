@@ -558,6 +558,20 @@ artists:
     en Nueva York en 2011. Denis Oppenheim es errata confirmada por el campo Autor de la propia ficha. El afiche
     de Bogota Auctions no es alias y Victor Oppenheim es otra persona. Fuentes: https://www.museoreinasofia.es/en/collections/artist/oppenheim-dennis/
     ; https://www.duran-subastas.com/es/subasta-lote/denis-oppenheim-ricardo-zamora/630-27'
+- artist_id: desiderio_hernandez_xochitiotzin
+  display_name: Desiderio Hernández Xochitiotzin
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1922
+  death_year: 2007
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Desiderio Hernández Xochitiotzin
+  notes: 'Lote de Morton. Wikidata Q379980 (pintor, grabador), nacido en Contla; sin biografia en el lote; solo
+    Wikidata. Fuente: https://www.wikidata.org/wiki/Q379980'
 - artist_id: diaz_de_orosia
   display_name: Díaz de Orosia
   birth_year: 1948
@@ -1151,6 +1165,19 @@ artists:
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q266092
     Gerardo Murillo. Morton lo publica como ''DR. ATL'' y como ''GERARDO MURILLO "DR. ATL" (Guadalajara, Jalisco,
     1875 - Ciudad de Mexico, 1964)''; ''Gerardo Murillo'' solo aparece en esos lotes.'
+- artist_id: dr_lakra
+  display_name: Dr. Lakra
+  country_birth: MX
+  nationalities:
+  - MX
+  attribution_type: autor
+  source: wikidata
+  confidence: medium
+  aliases:
+  - Dr. Lakra
+  notes: 'Lote de Morton. Wikidata Q4153348 (pintor, dibujante), nacido en Ciudad de México; pais confirmado con
+    la biografia que publica Morton en el lote. Wikidata sin anio de nacimiento; Morton publica 1972: se deja vacio.
+    Fuente: https://www.wikidata.org/wiki/Q4153348'
 - artist_id: duflos_le_jeune
   display_name: Pierre Duflos
   country_birth: FR

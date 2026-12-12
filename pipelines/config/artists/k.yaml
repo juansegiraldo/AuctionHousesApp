@@ -146,6 +146,20 @@ artists:
   - Kazumi Amano
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. habia varios homonimos y se desempato porque
     solo uno nacio en 1927, el anio que publica la casa. Fuente: https://www.wikidata.org/wiki/Q69215609'
+- artist_id: kazuya_sakai
+  display_name: Kazuya Sakai
+  country_birth: AR
+  nationalities:
+  - AR
+  birth_year: 1927
+  death_year: 2001
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Kazuya Sakai
+  notes: 'Lote de Morton. Wikidata Q6381778 (pintor, escritor), nacido en Buenos Aires; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q6381778'
 - artist_id: kcho
   display_name: Kcho
   country_birth: CU
@@ -266,3 +280,17 @@ artists:
   notes: '2 lotes vendidos por 27.500 EUR | casas: duran_subastas | pintor aleman nacido en Dusseldorf el 10-02-1935
     y fallecido alli el 30-07-2023. Silver deja vacias las fechas biograficas; lot_year=1935 en un lote es arrastre
     del nacimiento, no fecha de la obra. Fuente: https://www.wikidata.org/wiki/Q315875'
+- artist_id: kurt_larisch
+  display_name: Kurt Larisch
+  country_birth: AT
+  nationalities:
+  - AT
+  birth_year: 1913
+  death_year: 2009
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Kurt Larisch
+  notes: 'Lote de Morton. Wikidata Q52151077 (pintor, artista), nacido en Viena; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q52151077'

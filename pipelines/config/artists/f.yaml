@@ -151,6 +151,20 @@ artists:
   aliases:
   - Federico Beltrán Masses
   notes: '15 lotes | casas: duran_subastas'
+- artist_id: federico_cantu
+  display_name: Federico Cantú
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1907
+  death_year: 1989
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Federico Cantú
+  notes: 'Lote de Morton. Wikidata Q932167 (pintor, escultor), nacido en Nuevo León; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q932167'
 - artist_id: federico_de_madrazo
   display_name: Federico de Madrazo
   country_birth: ES
@@ -941,6 +955,20 @@ artists:
   - Fernando Fresno
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. habia varios homonimos y se desempato porque
     solo uno nacio en 1881, el anio que publica la casa. Fuente: https://www.wikidata.org/wiki/Q19203135'
+- artist_id: fernando_garcia_ponce
+  display_name: Fernando García Ponce
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1933
+  death_year: 1987
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Fernando García Ponce
+  notes: 'Lote de Morton. Wikidata Q5859603 (pintor), nacido en Mérida; pais confirmado con la biografia que publica
+    Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q5859603'
 - artist_id: fernando_higueras
   display_name: Fernando Higueras
   country_birth: ES
@@ -1775,6 +1803,20 @@ artists:
   aliases:
   - Francisco Casariego
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q52156678'
+- artist_id: francisco_castro_lenero
+  display_name: Francisco Castro Leñero
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1954
+  death_year: 2022
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Francisco Castro Leñero
+  notes: 'Lote de Morton. Wikidata Q5865417 (pintor, dibujante), nacido en Ciudad de México; pais confirmado con
+    la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q5865417'
 - artist_id: francisco_cerezo_moreno
   display_name: Francisco Cerezo Moreno
   country_birth: ES
@@ -1930,6 +1972,20 @@ artists:
   - Francisco Echáuz Buisan
   - Francisco Echauz
   notes: '37 lotes | casas: duran_subastas'
+- artist_id: francisco_eppens
+  display_name: Francisco Eppens
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1913
+  death_year: 1990
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Francisco Eppens
+  notes: 'Lote de Morton. Wikidata Q1291564 (pintor, diseñador de sellos postales), nacido en San Luis Potosí; pais
+    confirmado con la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q1291564'
 - artist_id: francisco_esteve_botey
   display_name: Francisco Esteve Botey
   country_birth: ES
@@ -2239,6 +2295,20 @@ artists:
   - Francisco Miralles
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. habia varios homonimos y se desempato porque
     solo uno nacio en 1848, el anio que publica la casa. Fuente: https://www.wikidata.org/wiki/Q3081026'
+- artist_id: francisco_moreno_capdevila
+  display_name: Francisco Moreno Capdevila
+  country_birth: ES
+  nationalities:
+  - ES
+  birth_year: 1926
+  death_year: 1995
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Francisco Moreno Capdevila
+  notes: 'Lote de Morton. Wikidata Q1442131 (escultor, pintor), nacido en Barcelona; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q1442131'
 - artist_id: francisco_narbona
   display_name: Francisco Narbona
   country_birth: ES

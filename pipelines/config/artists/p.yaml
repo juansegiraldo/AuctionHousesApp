@@ -112,6 +112,20 @@ artists:
     o despues y NINGUNA fuente (ni la casa ni Wikidata) registra fallecimiento. Sin este campo el informe escribe
     ''n. AAAA'' y el lector no distingue ''sigue vivo'' de ''falta el dato''.'
   death_status: living
+- artist_id: pablo_o_higgins
+  display_name: Pablo O'Higgins
+  country_birth: US
+  nationalities:
+  - US
+  birth_year: 1904
+  death_year: 1983
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Pablo O'Higgins
+  notes: 'Lote de Morton. Wikidata Q1599655 (pintor, grabador), nacido en Salt Lake City; pais confirmado con la
+    biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q1599655'
 - artist_id: pablo_obelar
   display_name: Pablo Obelar
   country_birth: CL
@@ -470,6 +484,19 @@ artists:
   aliases:
   - Paolo Porpora
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q3362660'
+- artist_id: paramjit_singh
+  display_name: Paramjit Singh
+  country_birth: IN
+  nationalities:
+  - IN
+  birth_year: 1935
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Paramjit Singh
+  notes: 'Lote de Morton. Wikidata Q16738007 (pintor, artista), nacido en Amritsar; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q16738007'
 - artist_id: pascual_de_cabo_diaz
   display_name: Pascual de Cabo
   country_birth: ES
@@ -1090,6 +1117,20 @@ artists:
   aliases:
   - Pedro Nuñez de Villavicencio
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q3374104'
+- artist_id: pedro_ramirez_vazquez
+  display_name: Pedro Ramírez Vázquez
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1919
+  death_year: 2013
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Pedro Ramírez Vázquez
+  notes: 'Lote de Morton. Wikidata Q350915 (arquitecto, diseñador), nacido en Ciudad de México; pais confirmado
+    con la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q350915'
 - artist_id: pedro_rodriguez_de_la_torre
   display_name: Pedro Rodríguez de la Torre
   country_birth: ES

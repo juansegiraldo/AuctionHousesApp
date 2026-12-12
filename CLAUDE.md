@@ -350,7 +350,7 @@ gitignored. Loaded only through [pipelines/shared/artist_master.py](pipelines/sh
 the same single-source-of-truth pattern as `fx.py`. See
 [pipelines/config/artists/README.md](pipelines/config/artists/README.md).
 
-**Populated as of 2026-10-26: 3,584 artists** (58 added for Morton's top-200 gaps, then Robert Henri and Myra Landau; figures below are from 2026-08-19), resolving **26,034 lots with a country** (61.8% of
+**Populated as of 2026-12-05: 3,632 artists** (58 added for Morton's top-200 gaps, then Robert Henri and Myra Landau, then 48 more Morton gaps on 2026-12-05, each Wikidata match cross-checked against the biography Morton prints in the lot — `GRABIEL OROZCO a.k.a. JAVIER PULIDO` is a parody pseudonym, NOT a Gabriel Orozco typo; figures below are from 2026-08-19), resolving **26,034 lots with a country** (61.8% of
 lots that have an author). In the ranking, **2,386 of 9,769 artists (24.4%) cover
 89.79% of artist-attributed revenue** — publish both figures, never just the first. Entry
 completeness: 87.4% have a country, 94.4% a birth year, 70.9% are complete (country + birth +

@@ -347,6 +347,19 @@ artists:
   aliases:
   - Jan Geppert
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q11717534'
+- artist_id: jan_hendrix
+  display_name: Jan Hendrix
+  country_birth: NL
+  nationalities:
+  - NL
+  birth_year: 1949
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Jan Hendrix
+  notes: 'Lote de Morton. Wikidata Q6149047 (pintor, artista), nacido en Maasbree; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q6149047'
 - artist_id: jan_knap
   display_name: Jan Knap
   country_birth: CS
@@ -394,10 +407,11 @@ artists:
   attribution_type: autor
   source: wikidata
   confidence: high
-  notes: 'Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
   aliases:
   - Jan VAN COUVER
-  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q18330803'
+  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q18330803
+    | Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia
+    (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
 - artist_id: jan_van_ravesteyn
   display_name: Jan Anthonisz van Ravesteyn
   country_birth: NL
@@ -813,6 +827,19 @@ artists:
   aliases:
   - Javier Virseda
   notes: '15 lotes en Silver | fuente: Archivo MARCH; Artshot | Born Madrid; died Calpe'
+- artist_id: jazzamoart
+  display_name: Jazzamoart
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1951
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Jazzamoart
+  notes: 'Lote de Morton. Wikidata Q6168423 (escultor, pintor), nacido en Irapuato; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q6168423'
 - artist_id: jean_aubery
   display_name: Jean Aubery
   country_birth: FR
@@ -1396,6 +1423,20 @@ artists:
   - Jesús González de la Torre
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q28503664'
   death_status: living
+- artist_id: jesus_guerrero_galvan
+  display_name: Jesús Guerrero Galván
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1910
+  death_year: 1973
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Jesús Guerrero Galván
+  notes: 'Lote de Morton. Wikidata Q6188485 (pintor, dibujante), nacido en Tonalá; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q6188485'
 - artist_id: jesus_helguera
   display_name: Jesús Helguera
   country_birth: MX
@@ -2289,8 +2330,8 @@ artists:
   - Joaquín Sorolla
   - Joaquín Sorolla y Bastida
   - SOROLLA Y BASTIDA, JOAQUÍN
-  notes: '8 lotes | casas: duran_subastas | Alias ''SOROLLA Y BASTIDA, JOAQUÍN'': Duran lo publica invertido,
-    mismas fechas (1863-1923).'
+  notes: '8 lotes | casas: duran_subastas | Alias ''SOROLLA Y BASTIDA, JOAQUÍN'': Duran lo publica invertido, mismas
+    fechas (1863-1923).'
 - artist_id: joaquin_sunyer
   display_name: Joaquim Sunyer
   country_birth: ES
@@ -5796,6 +5837,20 @@ artists:
   aliases:
   - JOSE RESTREPO RIVERA
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q138986240'
+- artist_id: jose_reyes_meza
+  display_name: José Reyes Meza
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1924
+  death_year: 2011
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - José Reyes Meza
+  notes: 'Lote de Morton. Wikidata Q16242419 (pintor, artista gráfico), nacido en Tampico; pais confirmado con la
+    biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q16242419'
 - artist_id: jose_rico_cejudo
   display_name: José Rico Cejudo
   country_birth: ES
@@ -6974,6 +7029,19 @@ artists:
   aliases:
   - Juan Carlos Castagnino
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q6299222'
+- artist_id: juan_carlos_del_valle
+  display_name: Juan Carlos del Valle
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1975
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Juan Carlos del Valle
+  notes: 'Lote de Morton. Wikidata Q6299458 (pintor), nacido en Ciudad de México; pais confirmado con la biografia
+    que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q6299458'
 - artist_id: juan_carlos_delgado
   display_name: Juan Carlos Delgado
   country_birth: CO
@@ -7821,6 +7889,20 @@ artists:
   aliases:
   - Juan O'Gorman
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q1378325'
+- artist_id: juan_olaguibel
+  display_name: Juan Olaguíbel
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1896
+  death_year: 1972
+  attribution_type: autor
+  source: wikidata
+  confidence: medium
+  aliases:
+  - Juan Olaguíbel
+  notes: 'Lote de Morton. Wikidata Q6455790 (escultor), nacido en Guanajuato; pais confirmado con la biografia que
+    publica Morton en el lote. Morton publica muerte en 1976; Wikidata 1972. Gana la fuente. Fuente: https://www.wikidata.org/wiki/Q6455790'
 - artist_id: juan_pablo_echeverri
   display_name: Juan Pablo Echeverri
   country_birth: CO

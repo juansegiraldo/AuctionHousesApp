@@ -1014,10 +1014,11 @@ artists:
   attribution_type: autor
   source: wikidata
   confidence: high
-  notes: 'Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
   aliases:
   - Louis Chantal
-  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q22667503'
+  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q22667503
+    | Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia
+    (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
 - artist_id: louis_emile_dardoize
   display_name: Louis Émile Dardoize
   country_birth: FR
@@ -1213,10 +1214,11 @@ artists:
   attribution_type: autor
   source: wikidata
   confidence: high
-  notes: 'Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
   aliases:
   - Lucebert
-  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q689279'
+  notes: 'Identidad verificada en Wikidata por match exacto de nombre. Fuente: https://www.wikidata.org/wiki/Q689279
+    | Nacido en Amsterdam (Wikidata P19 Q727). Salia FR por un fallo del script: Amsterdam declara en P17 a Francia
+    (1810-1813) con codigo vigente; Paises Bajos es el preferred. Corregido 2026-11-08.'
 - artist_id: lucia_maya
   display_name: Lucía Maya
   birth_year: 1953
@@ -2073,6 +2075,19 @@ artists:
   - Luis LLeo Arnau
   notes: 'Identidad verificada en Wikidata por match exacto de nombre. sin pais de nacimiento resoluble: pendiente
     de verificar. Fuente: https://www.wikidata.org/wiki/Q53548709'
+- artist_id: luis_lopez_loza
+  display_name: Luis López Loza
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1939
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Luis López Loza
+  notes: 'Lote de Morton. Wikidata Q5983822 (escultor, pintor), nacido en Ciudad de México; pais confirmado con
+    la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q5983822'
 - artist_id: luis_lopez_piquer
   display_name: Luis López Piquer
   country_birth: ES
@@ -2269,6 +2284,20 @@ artists:
   - Luis Núñez Borda
   - Luis Nuñez Borda
   notes: '15 lotes en Silver | fuente: FINALL.xlsx hoja Artistas'
+- artist_id: luis_ortiz_monasterio
+  display_name: Luis Ortiz Monasterio
+  country_birth: MX
+  nationalities:
+  - MX
+  birth_year: 1906
+  death_year: 1990
+  attribution_type: autor
+  source: wikidata
+  confidence: high
+  aliases:
+  - Luis Ortiz Monasterio
+  notes: 'Lote de Morton. Wikidata Q1476661 (escultor, pintor), nacido en Ciudad de México; pais confirmado con
+    la biografia que publica Morton en el lote. Fuente: https://www.wikidata.org/wiki/Q1476661'
 - artist_id: luis_queirolo_repetto
   display_name: Luis Queirolo Repetto
   country_birth: UY
