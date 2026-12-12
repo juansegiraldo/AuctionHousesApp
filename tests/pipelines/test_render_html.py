@@ -13,6 +13,7 @@ import re
 import pytest
 
 from pipelines.analytics import build_artifact, narrative, render_html
+from pipelines.analytics.app import artists as app_artists
 
 
 # --------------------------------------------------------------------------
@@ -359,7 +360,8 @@ def _artist(name, country, revenue):
 @pytest.fixture
 def table(monkeypatch):
     def _table(artists, limit):
-        monkeypatch.setattr(build_artifact, "ARTIST_LIMIT", limit)
+        # En el modulo que lo lee: build_artifact solo lo reexporta.
+        monkeypatch.setattr(app_artists, "ARTIST_LIMIT", limit)
         html = build_artifact.build_artist_table(artists, {})
         # Solo la lista y su paginador: los graficos de debajo (el scatter
         # etiqueta nombres) no son el ranking.
