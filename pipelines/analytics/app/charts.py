@@ -8,7 +8,6 @@ from pipelines.analytics.app.format import (
     esc,
     eur,
     money,
-    notes,
     num,
     short_house,
 )
