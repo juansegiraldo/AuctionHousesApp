@@ -368,6 +368,14 @@
   }
 
   // --- Listas filtrables -------------------------------------------------
+  // "desde:hasta" con extremos abiertos; lo usan periodo y precio. Precio
+  // medio 4999,5 cae entre ":4999" y "5000:" sin tocar ninguna: se compara
+  // contra el inicio de la siguiente franja.
+  function inRangeG(v, spec) {
+    var p = spec.split(':');
+    return (p[0] === '' || v >= +p[0]) && (p[1] === '' || v < +p[1] + 1);
+  }
+
   function wire(cfg) {
     var table = document.getElementById(cfg.table);
     if (!table) return;
@@ -388,9 +396,17 @@
     // Filtro por casa: la fila pasa a ensenar las cifras de ESA casa (vendidos,
     // tasa, volumen), y los totales y el CSV las heredan porque leen dataset.
     // Sin esto, filtrar Duran sumaria lo que Botero vendio en Bogota.
-    var houseEl = cfg.house ? document.getElementById(cfg.house) : null;
-    function houseValue() { return houseEl ? houseEl.value : ''; }
-    function showHouse(row, house) {
+    // Desplegables multiseleccion (<details class='ms'>): ninguna casilla
+    // marcada = todas, como los chips de la portada.
+    var ms = (cfg.ms || []).map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    function picked(id) {
+      var el = document.getElementById(id);
+      return el ? [].slice.call(el.querySelectorAll('input:checked'))
+        .map(function (i) { return i.value; }) : [];
+    }
+    function houseValue() { return cfg.house ? picked(cfg.house) : []; }
+    function showHouse(row, houses) {
       if (!row._all) {
         row._all = {sold: row.dataset.sold, offered: row.dataset.offered,
                     revenue: row.dataset.revenue,
@@ -402,7 +418,14 @@
           if (f.length === 4) row._h[f[0]] = {offered: f[1], sold: f[2], revenue: f[3]};
         });
       }
-      var a = row._all, h = house ? row._h[house] : null;
+      // Varias casas marcadas: se suman las cifras de esas casas.
+      var a = row._all, h = null;
+      houses.forEach(function (k) {
+        var x = row._h[k];
+        if (!x) return;
+        h = h || {sold: 0, offered: 0, revenue: 0};
+        h.sold += +x.sold; h.offered += +x.offered; h.revenue += +x.revenue;
+      });
       var v = h || a;
       row.dataset.sold = v.sold; row.dataset.offered = v.offered;
       row.dataset.revenue = v.revenue;
@@ -416,28 +439,39 @@
         row.cells[2].innerHTML = a.c2; row.cells[3].innerHTML = a.c3;
         row.cells[4].innerHTML = a.c4;
       }
-      return !house || !!h;
+      return !houses.length || !!h;
+    }
+
+    // Resumen de cada desplegable: "Todos", el unico elegido, la region si es
+    // exactamente una entera, o "3 elegidos".
+    function summarize(el) {
+      var on = [].slice.call(el.querySelectorAll('input:checked'));
+      var region = [].slice.call(el.querySelectorAll('.ms-group')).filter(function (g) {
+        var n = g.querySelectorAll('input').length;
+        return n === on.length && n === g.querySelectorAll('input:checked').length;
+      })[0];
+      el.querySelector('.ms-v').textContent = !on.length ? el.dataset.all
+        : on.length === 1 ? on[0].nextSibling.textContent.trim()
+        : region ? region.querySelector('.ms-all').textContent
+        : on.length + ' elegidos';
+      el.classList.toggle('on', on.length > 0);
     }
 
     function apply() {
-      var house0 = houseValue();
-      // Sin casa elegida, devolver a cada fila sus cifras globales.
-      if (!house0) rows.forEach(function (r) { if (r._all) showHouse(r, ''); });
-      var q = fold(cfg.search ? (document.getElementById(cfg.search) || {}).value : '');
-      var sel = cfg.select ? (document.getElementById(cfg.select) || {}).value : '';
-      var n = 0, sold = 0, offered = 0, revenue = 0, artists = 0, dated = 0;
-      // Filtro extra opcional (presencia en varias casas), aparte del selector
-      // de pais para que wire() siga sirviendo a las dos listas.
-      var extraEl = cfg.extra ? document.getElementById(cfg.extra) : null;
-      var extra = extraEl ? extraEl.value : '';
+      ms.forEach(summarize);
       var house = houseValue();
+      // Sin casa elegida, devolver a cada fila sus cifras globales.
+      if (!house.length) rows.forEach(function (r) { if (r._all) showHouse(r, []); });
+      var q = fold(cfg.search ? (document.getElementById(cfg.search) || {}).value : '');
+      var n = 0, sold = 0, offered = 0, revenue = 0, artists = 0, dated = 0;
+      var tests = cfg.tests || {};
+      var active = Object.keys(tests).map(function (id) { return [tests[id], picked(id)]; })
+        .filter(function (t) { return t[1].length; });
       rows.forEach(function (row) {
-        var okExtra = !extra ||
-          (extra === 'multi' ? row.dataset.kind !== 'single'
-                             : row.dataset.kind === extra);
-        var okHouse = !house || showHouse(row, house);
-        var ok = (!q || fold(row.dataset.name).indexOf(q) >= 0) &&
-                 (!sel || row.dataset.country === sel) && okExtra && okHouse;
+        // Las cifras de la casa primero: el filtro de precio lee las de la fila.
+        var okHouse = !house.length || showHouse(row, house);
+        var ok = okHouse && (!q || fold(row.dataset.name).indexOf(q) >= 0) &&
+          active.every(function (t) { return t[0](row, t[1]); });
         row.dataset.match = ok ? '1' : '';
         row.hidden = !ok;
         if (!ok) return;
@@ -506,21 +540,42 @@
     if (pprv) pprv.addEventListener('click', function () { goPage(-1); });
     if (pnxt) pnxt.addEventListener('click', function () { goPage(1); });
 
-    inputs.forEach(function (el) {
-      // Un filtro nuevo empieza por la pagina 1: quedarse en la 4 tras filtrar
-      // a 12 resultados enseñaria una lista vacia.
-      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input',
-                          function () { page = 0; });
-      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', apply);
+    // Un filtro nuevo empieza por la pagina 1: quedarse en la 4 tras filtrar
+    // a 12 resultados enseñaria una lista vacia.
+    function refresh() { page = 0; apply(); }
+    inputs.forEach(function (el) { el.addEventListener('input', refresh); });
+    ms.forEach(function (el) {
+      el.addEventListener('change', refresh);
+      // El titulo de la region marca o desmarca todos sus paises.
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('.ms-all');
+        if (!b) return;
+        var boxes = [].slice.call(b.closest('.ms-group').querySelectorAll('input'));
+        var all = boxes.every(function (i) { return i.checked; });
+        boxes.forEach(function (i) { i.checked = !all; });
+        refresh();
+      });
+      // Un desplegable abierto cada vez: abrir otro cierra el anterior.
+      el.addEventListener('toggle', function () {
+        if (el.open) ms.forEach(function (o) { if (o !== el) o.open = false; });
+      });
+    });
+    document.addEventListener('click', function (e) {
+      ms.forEach(function (o) { if (o.open && !o.contains(e.target)) o.open = false; });
     });
     if (reset) reset.addEventListener('click', function () {
       inputs.forEach(function (el) { el.value = ''; });
-      page = 0;
-      apply();
+      ms.forEach(function (el) {
+        el.open = false;
+        el.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+      });
+      refresh();
     });
 
     function tag() {
-      return inputs.map(function (el) { return el.value; }).filter(Boolean).join('-');
+      return inputs.map(function (el) { return el.value; })
+        .concat(ms.map(function (el) { return picked(el.id).join('+'); }))
+        .filter(Boolean).join('-');
     }
     var more = document.getElementById(cfg.prefix === 'artistas' ? 'artist-more' : 'country-more');
     function closeMenu() { if (more) more.open = false; }
@@ -546,7 +601,7 @@
       lots().then(function (all) {
         var house = houseValue();
         var sel = all.filter(function (l) {
-          return keys[cfg.lotKey(l)] && (!house || l.house_slug === house);
+          return keys[cfg.lotKey(l)] && (!house.length || house.indexOf(l.house_slug) >= 0);
         });
         if (!sel.length) {
           say('No hay detalle de lotes para esta selección: solo se exportan los ' +
@@ -571,9 +626,25 @@
 
   wire({
     table: 'artist-table', empty: 'artist-empty', totals: 'artist-totals',
-    search: 'artist-search', select: 'country-filter', reset: 'artist-reset',
-    extra: 'kind-filter', house: 'house-filter',
-    inputs: ['artist-search', 'country-filter', 'house-filter', 'kind-filter'],
+    search: 'artist-search', reset: 'artist-reset', house: 'house-filter',
+    inputs: ['artist-search'],
+    ms: ['country-filter', 'period-filter', 'house-filter', 'price-filter', 'kind-filter'],
+    // Cada filtro: la fila pasa si cumple ALGUNA de las opciones marcadas
+    // (O dentro de un filtro, Y entre filtros).
+    tests: {
+      'country-filter': function (row, v) { return v.indexOf(row.dataset.country) >= 0; },
+      'kind-filter': function (row, v) { return v.indexOf(row.dataset.kind) >= 0; },
+      'period-filter': function (row, v) {
+        var b = row.dataset.birth;
+        return v.some(function (s) { return s === 'none' ? !b : !!b && inRangeG(+b, s); });
+      },
+      // Precio medio sobre las cifras que ensena la fila: con casas marcadas,
+      // el de esas casas.
+      'price-filter': function (row, v) {
+        var s = +row.dataset.sold;
+        return !!s && v.some(function (r) { return inRangeG(row.dataset.revenue / s, r); });
+      },
+    },
     ids: {count: 't-artists', sold: 't-sold', rate: 't-rate',
           revenue: 't-revenue', avg: 't-avg', dated: 't-dated'},
     dlView: 'artist-dl-view', dlLots: 'artist-dl-lots', prefix: 'artistas',

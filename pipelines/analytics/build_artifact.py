@@ -65,9 +65,9 @@ from pipelines.analytics.app.summary import (
     MONTH_FULL, build_kpis, build_market, build_summary, home_data, house_home, multi_home,
 )
 from pipelines.analytics.app.artists import (
-    ARTIST_LIMIT, KIND_NOTE, RESOLUTION_LABEL, SCATTER_LIMIT, artist_card,
-    build_artist_charts, build_artist_table, build_cards, by_house_attr, card_key,
-    generation_coverage_block,
+    ARTIST_LIMIT, KIND_NOTE, PERIODS, PRICE_BANDS, REGIONS, RESOLUTION_LABEL,
+    SCATTER_LIMIT, artist_card, build_artist_charts, build_artist_table, build_cards,
+    by_house_attr, card_key, country_groups, generation_coverage_block, multiselect,
 )
 from pipelines.analytics.app.countries import (
     DONUT_TOP, build_country_donut, build_country_table, country_donut_data,

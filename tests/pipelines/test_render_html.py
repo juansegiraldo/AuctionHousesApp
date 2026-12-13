@@ -254,8 +254,26 @@ def test_fold_only_artist_is_rendered_without_inventing_a_country(app_html, app_
 def test_multi_house_filter_exists(app_html):
     """Los artistas que venden en varias casas tienen que poder aislarse."""
     assert "id='kind-filter'" in app_html
-    for value in ("multi", "cross_market", "same_market", "single"):
-        assert f"<option value='{value}'>" in app_html, value
+    for value in ("cross_market", "same_market", "single"):
+        assert f"<input type='checkbox' value='{value}'>" in app_html, value
+
+
+def test_artist_filters_are_multiselect_by_market_logic(app_html):
+    """Origen, periodo, casa, precio y mercado: casillas, no <select>."""
+    assert "<select" not in app_html.split("id='artist-table'")[0].split("Quién mueve")[1]
+    for fid in ("country-filter", "period-filter", "price-filter", "kind-filter"):
+        assert f"<details class='ms' id='{fid}'" in app_html, fid
+    assert "Maestros antiguos" in app_html and "value='1975:'" in app_html
+
+
+def test_country_groups_by_region_and_keeps_unknown_countries():
+    """Un pais sin region no se pierde: cae en Otros."""
+    html = build_artifact.country_groups([("CO", "Colombia"), ("ES", "España"),
+                                          ("ZZ", "Zedlandia")], True)
+    assert html.index("Latinoamérica") < html.index("value='CO'")
+    assert html.index("España y Portugal") < html.index("value='ES'")
+    assert html.index("Otros") < html.index("value='ZZ'")
+    assert "value='__none__'" in html
 
 
 def test_multi_house_filter_separates_markets_in_the_rows(app_html):
@@ -552,7 +570,7 @@ def test_house_filter_carries_per_house_figures():
 
 def test_house_filter_hidden_without_breakdown():
     html = build_artifact.build_artist_table([_artist("X", "ES", 1.0)], {})
-    assert "house-filter'>" not in html
+    assert "id='house-filter'" not in html
 
 
 def test_every_auction_row_opens_its_own_card():
