@@ -248,6 +248,89 @@ def by_house_attr(a: dict) -> str:
     )
 
 
+# Filtros pensados como filtra el mercado del arte, no como esta guardado el
+# dato. Las regiones agrupan paises porque nadie busca "Colombia, Mexico,
+# Venezuela..." uno a uno: busca "arte latinoamericano", que es el
+# departamento que tienen las grandes casas. Un pais que no este aqui cae en
+# "Otros", nunca se pierde.
+REGIONS = [
+    ("Latinoamérica", "AR BO BR CL CO CR CU DO EC GT HN MX NI PA PE PR PY SV UY VE"),
+    ("España y Portugal", "ES PT"),
+    ("Resto de Europa", "AT BE BG BY CH CS CZ DE DK FI FR GB GE GR HR HU IE IT LT LV "
+                        "NL NO PL RO RS RU SE SI SK UA"),
+    ("Norteamérica", "CA US"),
+    ("Asia, África y Oceanía", "AU BH CN EG IL IN IQ IR JP KR MA NZ PH SD TN TW"),
+]
+
+# Periodos por ANIO DE NACIMIENTO con los cortes de los departamentos de
+# subasta (Old Masters, siglo XIX, Impressionist & Modern, Post-War,
+# Contemporary, Ultra-contemporary = nacidos desde 1975). Se escriben los anios
+# en la etiqueta: el corte es una convencion y el usuario tiene que verla.
+# Valor "desde:hasta", el JS lo lee igual que las franjas de precio.
+PERIODS = [
+    (":1799", "Maestros antiguos", "antes de 1800"),
+    ("1800:1869", "Siglo XIX", "1800–1869"),
+    ("1870:1919", "Moderno", "1870–1919"),
+    ("1920:1944", "Posguerra", "1920–1944"),
+    ("1945:1974", "Contemporáneo", "1945–1974"),
+    ("1975:", "Ultracontemporáneo", "desde 1975"),
+    ("none", "Sin fecha", "no consta"),
+]
+
+# Franjas de precio medio de adjudicacion, en la moneda de la pagina. Se mide
+# el precio MEDIO y no el record: un record es un lote, el medio es el nivel
+# del artista. Con casas marcadas se recalcula sobre lo vendido en ellas.
+PRICE_BANDS = [
+    (":4999", "Hasta 5.000"),
+    ("5000:24999", "5.000–25.000"),
+    ("25000:99999", "25.000–100.000"),
+    ("100000:", "Más de 100.000"),
+]
+
+
+def _chip(value: str, label: str, sub: str = "") -> str:
+    sub = f"<small>{esc(sub)}</small>" if sub else ""
+    return (f"<label class='chip'><input type='checkbox' value='{esc(value)}'>"
+            f"{esc(label)}{sub}</label>")
+
+
+def multiselect(fid: str, label: str, body: str, all_label: str = "Todos") -> str:
+    """Desplegable de casillas. Ninguna marcada = todas, como en la portada.
+
+    <details> y no <select multiple>: en escritorio el multiple obliga a
+    Ctrl+clic y nadie lo descubre; las casillas se entienden en los dos.
+    """
+    return (
+        f"<details class='ms' id='{fid}' data-all='{esc(all_label)}'>"
+        f"<summary><span class='ms-l'>{esc(label)}</span>"
+        f"<span class='ms-v'>{esc(all_label)}</span></summary>"
+        f"<div class='ms-panel' role='group' aria-label='{esc(label)}'>{body}</div>"
+        "</details>"
+    )
+
+
+def country_groups(pairs: list[tuple[str, str]], with_none: bool) -> str:
+    """Paises agrupados por region; el titulo de la region marca todo el grupo."""
+    region_of = {c: r for r, codes in REGIONS for c in codes.split()}
+    groups: dict[str, list[tuple[str, str]]] = {}
+    for code, label in pairs:
+        groups.setdefault(region_of.get(code, "Otros"), []).append((code, label))
+    order = [r for r, _ in REGIONS] + ["Otros"]
+    out = []
+    for region in order:
+        items = groups.get(region)
+        if not items:
+            continue
+        out.append(
+            f"<fieldset class='ms-group'><legend><button type='button' class='ms-all'>"
+            f"{esc(region)}</button></legend><div class='chips'>"
+            + "".join(_chip(c, l) for c, l in items) + "</div></fieldset>"
+        )
+    if with_none:
+        out.append("<div class='chips'>" + _chip("__none__", "Sin país informado") + "</div>")
+    return "".join(out)
+
+
 def build_artist_table(artists: list[dict], cov: dict,
                        generations: list[dict] | None = None) -> str:
     if not artists:
@@ -260,11 +343,9 @@ def build_artist_table(artists: list[dict], cov: dict,
          for a in shown if a.get("country_birth")},
         key=lambda t: t[1] or "",
     )
-    options = "".join(f"<option value='{esc(c)}'>{esc(l)}</option>" for c, l in pares)
-    if any(not a.get("country_birth") for a in shown):
-        options += "<option value='__none__'>Sin país informado</option>"
+    countries = country_groups(pares, any(not a.get("country_birth") for a in shown))
     house_options = "".join(
-        f"<option value='{esc(h)}'>{esc(HOUSE_LABELS.get(h, h))}</option>"
+        _chip(h, HOUSE_LABELS.get(h, h))
         for h in sorted({h for a in shown for h in (a.get("by_house") or {})},
                         key=lambda h: HOUSE_LABELS.get(h, h))
     )
@@ -362,22 +443,23 @@ def build_artist_table(artists: list[dict], cov: dict,
         "<div class='controls'>"
         "<label class='search'>Buscar artista<input type='search' id='artist-search' "
         "placeholder='Botero, Sorolla…' autocomplete='off' enterkeyhint='search'></label>"
-        "<label>País de nacimiento<select id='country-filter'>"
-        f"<option value=''>Todos</option>{options}</select></label>"
+        + multiselect("country-filter", "Origen", countries)
+        + multiselect("period-filter", "Período", "<div class='chips'>" + "".join(
+            _chip(v, l, s) for v, l, s in PERIODS) + "</div>")
         # Sin desglose por casa en Gold (build_insights viejo) no se ofrece:
         # un filtro que vacia la lista parece un fallo.
-        + (f"<label>Casa<select id='house-filter'><option value=''>Todas</option>"
-           f"{house_options}</select></label>" if house_options else "")
+        + (multiselect("house-filter", "Casa", f"<div class='chips'>{house_options}</div>",
+                       "Todas") if house_options else "")
+        + multiselect("price-filter", "Precio medio", "<div class='chips'>" + "".join(
+            _chip(v, f"{l} {currency.CUR.sym}".strip()) for v, l in PRICE_BANDS) + "</div>")
         # Presencia en varias casas. "Mismo mercado" y "cruza mercados" van
         # separados porque Bogota y Lefebre son las dos colombianas.
-        + "<label>Presencia<select id='kind-filter'>"
-        "<option value=''>Todos</option>"
-        "<option value='multi'>En más de una casa</option>"
-        "<option value='cross_market'>· cruzando mercados</option>"
-        "<option value='same_market'>· en el mismo mercado</option>"
-        "<option value='single'>En una sola casa</option>"
-        "</select></label>"
-        "<button type='button' class='btn' id='artist-reset'>Limpiar</button>"
+        + multiselect("kind-filter", "Mercado", "<div class='chips'>"
+                      + _chip("single", "Una sola casa")
+                      + _chip("same_market", "Varias casas, un país")
+                      + _chip("cross_market", "Varias casas, varios países")
+                      + "</div>")
+        + "<button type='button' class='btn' id='artist-reset'>Limpiar</button>"
         + dl_menu("artist") + "</div>"
         + totals_block("artist-totals", [
             ("t-artists", "Artistas", ""), ("t-revenue", "Volumen", "hi"),
