@@ -56,7 +56,7 @@ from pipelines.analytics.app.charts import (
 from pipelines.analytics.app.world_map import MAP_BINS, MAP_VIEWS, WORLD_PATH, map_bin, world_map
 from pipelines.analytics.app.ui import (
     CSS, ICON_ALERT, ICON_CLOSE, ICON_DL, ICON_GAVEL, ICON_MOON, ICON_MORE, ICON_SUN,
-    ICONS, JS, TABS, TEMPLATES, build_flags, critical_alerts, dl_menu, totals_block,
+    ICONS, JS, TABS, TEMPLATES, build_flags, critical_alerts, dl_menu, tab_nav, totals_block,
 )
 from pipelines.analytics.app.houses import (
     auction_card, auction_key, build_auction_list, build_houses, house_order, lot_date,
@@ -141,10 +141,7 @@ def _build(rep: dict, data_version: dict[str, str] | None, cur: currency.Currenc
         f"<section class='screen' id='{sid}' aria-label='{esc(name)}'>{screens[sid]}</section>"
         for sid, name in TABS
     )
-    nav = "".join(
-        f"<a href='#{sid}' data-tab='{sid}'>{ICONS[sid]}<span>{esc(name)}</span></a>"
-        for sid, name in TABS
-    )
+    nav = tab_nav()
     return (
         "<!doctype html><html lang='es'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>"

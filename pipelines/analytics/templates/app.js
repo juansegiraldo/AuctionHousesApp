@@ -93,6 +93,12 @@
   var screens = [].slice.call(document.querySelectorAll('.screen'));
   var tabs = [].slice.call(document.querySelectorAll('.tabs a'));
   var pos = {}, current = null;
+  var tabMore = document.querySelector('.tabmore');
+  // Tocar fuera del menu, o una de sus opciones (aunque ya este abierta), lo cierra.
+  document.addEventListener('click', function (e) {
+    if (tabMore && tabMore.open && (!tabMore.contains(e.target) || e.target.closest('.tabmenu a')))
+      tabMore.open = false;
+  });
   function go(id) {
     if (!screens.some(function (s) { return s.id === id; })) id = 'resumen';
     if (current) pos[current] = window.scrollY;
@@ -101,6 +107,11 @@
       if (t.dataset.tab === id) t.setAttribute('aria-current', 'page');
       else t.removeAttribute('aria-current');
     });
+    // "Más" se marca si la pestania abierta vive dentro, y se cierra al elegir.
+    if (tabMore) {
+      tabMore.open = false;
+      tabMore.classList.toggle('on', !!tabMore.querySelector('[data-tab="' + id + '"]'));
+    }
     current = id;
     // Cada pestania recuerda donde se quedo: volver a Artistas tras mirar una
     // casa no puede devolverte al principio de 1.300 filas.

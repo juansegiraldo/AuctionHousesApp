@@ -59,6 +59,20 @@ TABS = [
     ("resumen", "Resumen"), ("mercado", "Mercado"), ("casas", "Casas"),
     ("subastas", "Subastas"), ("artistas", "Artistas"), ("paises", "Países"),
 ]
+# La barra muestra solo estas; el resto va al menu "Más" (seis no caben en un movil).
+MAIN_TABS = ("resumen", "artistas", "paises")
+
+
+def tab_nav() -> str:
+    names = dict(TABS)
+    link = lambda sid: (f"<a href='#{sid}' data-tab='{sid}'>{ICONS[sid]}"
+                        f"<span>{esc(names[sid])}</span></a>")
+    rest = "".join(link(sid) for sid, _ in TABS if sid not in MAIN_TABS)
+    return (
+        "".join(link(sid) for sid in MAIN_TABS)
+        + f"<details class='tabmore'><summary>{ICON_MORE}<span>Más</span></summary>"
+        f"<div class='tabmenu'>{rest}</div></details>"
+    )
 
 
 def dl_menu(prefix: str) -> str:
