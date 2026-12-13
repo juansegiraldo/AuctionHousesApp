@@ -64,8 +64,12 @@ def run_report() -> dict:
     # Se suma EUR convertido, NUNCA nativo: cada casa cotiza en su moneda y
     # sumar COP con EUR fue el error que inflaba este KPI unas 3500 veces.
     total_revenue = sum(r.get("revenue_eur", 0) for r in house_metrics)
+    total_revenue_usd = sum(r.get("revenue_usd", 0) for r in house_metrics)
     sell_through_pct = (total_sold / total_lots * 100) if total_lots else 0
     avg_sold = (total_revenue / total_sold) if total_sold else None
+    avg_sold_usd = (total_revenue_usd / total_sold) if total_sold else None
+    price_dist = dict(price_dist_rows[0]) if price_dist_rows else None
+    price_dist_usd = price_dist.pop("usd", None) if price_dist else None
 
     # Cobertura del maestro de artistas. Se publica aunque sea 0: si el filtro
     # por pais aparece vacio, el informe debe decir por que en vez de parecer
@@ -90,6 +94,10 @@ def run_report() -> dict:
             "sell_through_pct": round(sell_through_pct, 1),
             "total_revenue_eur": round(total_revenue, 2),
             "avg_sold_price_eur": round(avg_sold, 2) if avg_sold is not None else None,
+            # Cada *_eur tiene su gemelo *_usd: usd.html se pinta con ellos
+            # (pipelines/analytics/app/currency.py).
+            "total_revenue_usd": round(total_revenue_usd, 2),
+            "avg_sold_price_usd": round(avg_sold_usd, 2) if avg_sold_usd is not None else None,
         },
         "quality_flags": quality_flags,
         "artist_coverage": artist_coverage,
@@ -110,8 +118,10 @@ def run_report() -> dict:
                 "currency": r.get("currency"),
                 "revenue_native": r.get("revenue_native", 0),
                 "revenue_eur": r.get("revenue_eur", 0),
+                "revenue_usd": r.get("revenue_usd", 0),
                 "avg_sold_price_native": r.get("avg_sold_price_native"),
                 "avg_sold_price_eur": r.get("avg_sold_price_eur"),
+                "avg_sold_price_usd": r.get("avg_sold_price_usd"),
             }
             for r in house_metrics
         ],
@@ -124,7 +134,8 @@ def run_report() -> dict:
         "by_generation": generations,
         "by_category": categories,
         "by_month": months,
-        "price_distribution": price_dist_rows[0] if price_dist_rows else None,
+        "price_distribution": price_dist,
+        "price_distribution_usd": price_dist_usd,
         "estimate_accuracy": est_rows[0] if est_rows else None,
     }
 
@@ -136,6 +147,7 @@ def run_report() -> dict:
                 "lots_sold": r.get("lots_sold", 0),
                 "sell_through_rate": r.get("sell_through_rate"),
                 "revenue_eur": r.get("revenue_eur", 0),
+                "revenue_usd": r.get("revenue_usd", 0),
             }
             for r in by_year
         ]
@@ -149,6 +161,7 @@ def run_report() -> dict:
                 "lots_sold": r.get("lots_sold", 0),
                 "sell_through_rate": r.get("sell_through_rate"),
                 "revenue_eur": r.get("revenue_eur", 0),
+                "revenue_usd": r.get("revenue_usd", 0),
             }
             for r in by_year_by_house
         ]
@@ -167,6 +180,7 @@ def run_report() -> dict:
                 "currency": r.get("currency"),
                 "revenue_native": r.get("revenue_native", 0),
                 "revenue_eur": r.get("revenue_eur", 0),
+                "revenue_usd": r.get("revenue_usd", 0),
             }
             for r in auction_metrics
         ]

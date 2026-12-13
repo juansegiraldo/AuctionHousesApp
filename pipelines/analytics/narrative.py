@@ -25,7 +25,6 @@ from collections import defaultdict
 
 from pipelines.gold.build_insights import MIN_LOTS_FOR_ARTIST_RANK
 from pipelines.shared.artist_master import country_es
-from pipelines.shared.fx import fx_as_of
 
 # Pais donde OCURRE la subasta, para decidir si un artista que vende en varias
 # casas esta cruzando mercados o repitiendo en el mismo. NO es la nacionalidad
@@ -394,12 +393,13 @@ CAVEAT_COUNTRY_IS_HOUSE = (
     "apenas se tocan."
 )
 
+# Decia "una tasa unica de <fecha> aplicada a todo el periodo" y que comparar
+# anios no era valido: era cierto antes de fx_history.yaml (2026-10) y se quedo
+# escrito. Sin moneda en el texto: sale igual en index.html y en usd.html.
 CAVEAT_FX_TIMESERIES = (
-    f"Los importes se convierten a EUR con una tasa única de {fx_as_of()} aplicada a todo "
-    "el periodo. <strong>Las series en moneda distinta del euro están distorsionadas por "
-    "eso</strong>: el peso colombiano no valía en 2014 lo que vale hoy, y aquí se trata "
-    "como si sí. Comparar años dentro de una misma fila en COP o USD no es válido; "
-    "comparar países dentro de un mismo año, sí."
+    "Cada lote se convierte con la tasa media del <strong>mes de su subasta</strong>, "
+    "no con la de hoy, así que comparar años es válido. La media mensual no es la tasa "
+    "del día exacto del martillo: la cifra exacta es la de la moneda de cada casa."
 )
 
 CAVEAT_PARETO_SCOPE = (

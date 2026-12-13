@@ -240,6 +240,14 @@ Data flows one direction through `data/`, and each stage reads the previous laye
    `build_artifact.<name>` still works — but **monkeypatch a constant in the module that reads
    it** (`app.artists.ARTIST_LIMIT`), not in `build_artifact`. Things that look odd but are
    load-bearing:
+   - **Two pages, one per currency (2026-12-12): `index.html` (EUR) and `usd.html` (USD)**, each
+     with its own `cards*.json`; `lots.json` is shared (Precio EUR + Precio USD). The EUR | USD
+     switch in the header is a link that keeps the open tab. Not a toggle inside one page: Python
+     writes every figure *and* the chart geometry. Gold emits a `*_usd` twin for every `*_eur`,
+     computed **per lot at the auction month's rate** (`fx.to_usd_at`), never total × factor;
+     `app/currency.py`'s `in_usd()` swaps the twins under the `_eur` names, so renderers never
+     read `_usd`. Mind `price_sold` (native) vs `price_sold_usd`: the view must not overwrite it
+     (a test pins it). Write `US$`, never `$` — that is pesos to a Colombian or Mexican reader.
    - **No CDN, ever.** An Artifact's CSP blocks every external host, and the same folder must
      deploy unchanged to Vercel. Charts are **SVG generated in Python**, and the fonts are system
      stacks (`ui-rounded` for numbers).
@@ -512,8 +520,10 @@ These are load-bearing. Breaking one silently corrupts the report:
     small delta — re-derive it from the data before believing any number in the old design doc.
   - **The fallback is for a missing *date*, never a missing *currency*.** A lot with no usable
     month converts with the static `fx.yaml` rate and is **counted** in `quality_flags`
-    (`code: "fx_historical"`). It currently reads **0 lots** — every lot in every house converts
-    at its own month's rate. An unknown currency still returns
+    (`code: "fx_historical"`). It reads **34 lots** (Morton, no month). **In USD it reads 786**:
+    Durán's 752 sold lots with no date at all (auctions 621, 541 "2107", 609, 510) are exact in
+    EUR but have no month to reach dollars (`fx_fallback_lots_usd`). Don't infer a year from the
+    auction number to "fix" it. An unknown currency still returns
     `None`. **EUR short-circuits before the history** and is always `monthly`: without that,
     Durán's 47,383 EUR lots with no parseable date would have flooded the fallback counter with
     lots that are not approximated at all. A test pins it.

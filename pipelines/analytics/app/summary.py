@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pipelines.analytics.app import currency
 from pipelines.analytics.app.charts import (
     PLOT_H,
     bar_chart,
@@ -85,7 +86,7 @@ def house_home(rep: dict, slug: str) -> str:
         f"Vendido por {label} {span}, en {num(h.get('lots_sold'))} lotes.",
         cls="hero", n=rev,
         extra=notes(
-            "Volumen adjudicado convertido a euros con la tasa del mes de cada subasta.",
+            f"Volumen adjudicado convertido a {currency.CUR.word} con la tasa del mes de cada subasta.",
             (f"{esc(money(undated))} corresponden a lotes sin año y no están en el gráfico; "
              "sí en el total." if undated else ""),
         ),
@@ -98,7 +99,7 @@ def house_home(rep: dict, slug: str) -> str:
         ("Lotes vendidos", num(h.get("lots_sold")),
          f"{pct(st)} de {num(h.get('lots_offered'))} ofertados"),
         ("Precio medio", eur(h.get("avg_sold_price_eur")),
-         f"{num(h.get('avg_sold_price_native'))} {cur}" if cur != "EUR" else "Por lote vendido"),
+         f"{num(h.get('avg_sold_price_native'))} {cur}" if cur != currency.CUR.code else "Por lote vendido"),
     ]
     if est and est.get("total"):
         cards.append(("Superan la estimación", pct(est["above"] / est["total"] * 100),
@@ -108,7 +109,8 @@ def house_home(rep: dict, slug: str) -> str:
                              if a.get("house_slug") == slug)),
          "Detalle en la pestaña Subastas"),
         (f"En {cur}" if cur else "En su moneda", num(h.get("revenue_native")),
-         "La cifra exacta; la de euros es aproximada" if cur != "EUR" else "Su moneda es el euro"),
+         f"La cifra exacta; la de {currency.CUR.word} es aproximada" if cur != currency.CUR.code
+         else f"Su moneda es el {currency.CUR.noun}"),
     ]
     kpis = "".join(
         f"<article class='kpi'><span class='kpi-l'>{esc(k)}</span>"
@@ -175,7 +177,7 @@ def build_summary(rep: dict, span: str, dek: str, houses: list[str]) -> str:
         f"Vendido {span}, en {num(s['total_sold'])} lotes. Desliza el dedo por los años.",
         cls="hero", n=s["total_revenue_eur"],
         extra=notes(
-            "Volumen adjudicado convertido a euros con la tasa del mes de cada subasta. "
+            f"Volumen adjudicado convertido a {currency.CUR.word} con la tasa del mes de cada subasta. "
             "Es la única cifra que se puede sumar entre casas.",
             (f"{esc(money(undated))} corresponden a lotes sin año y no están en el gráfico; "
              "sí en el total." if undated else ""),
@@ -237,7 +239,7 @@ def build_market(rep: dict) -> str:
     mv, ml = peak(by_month, "revenue_eur", "full")
     return (
         "<h2 class='large'>Cómo se mueve el mercado</h2>"
-        "<p class='lead'>Volumen adjudicado en euros. Desliza el dedo por un gráfico "
+        f"<p class='lead'>Volumen adjudicado en {currency.CUR.word}. Desliza el dedo por un gráfico "
         "para leer cada barra.</p>"
         "<div class='pair'>"
         + chart_card(

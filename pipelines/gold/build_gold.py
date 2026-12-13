@@ -29,7 +29,7 @@ from pathlib import Path
 from pipelines.shared.attribution_jev import THRESHOLD as JEV_THRESHOLD
 from pipelines.shared.attribution_jev import is_low_conf as is_jev_low_conf
 from pipelines.shared.attribution_jev import load_cache as load_jev_cache
-from pipelines.shared.fx import fx_as_of, fx_note, rate_for, to_eur, to_eur_at
+from pipelines.shared.fx import fx_as_of, fx_note, rate_for, to_eur, to_eur_at, to_usd_at
 from pipelines.shared.schema import UNKNOWN_YEAR, extract_month, extract_year, is_sold
 from scraping.common.atomic import atomic_write
 
@@ -68,6 +68,7 @@ def main() -> None:
             "lots_sold": 0,
             "revenue_native": 0.0,
             "revenue_eur": 0.0,
+            "revenue_usd": 0.0,
             "currencies": set(),
             "null_status": 0,
             "explicit_status": 0,
@@ -81,13 +82,14 @@ def main() -> None:
             "sold": 0,
             "revenue_native": 0.0,
             "revenue_eur": 0.0,
+            "revenue_usd": 0.0,
             "currency": None,
             "auction_title": None,
             "auction_start_date": None,
         }
     )
     per_year: dict[str, dict] = defaultdict(
-        lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0}
+        lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0, "revenue_usd": 0.0}
     )
     per_year_house: dict[tuple[str, str], dict] = defaultdict(
         lambda: {
@@ -95,6 +97,7 @@ def main() -> None:
             "lots_sold": 0,
             "revenue_native": 0.0,
             "revenue_eur": 0.0,
+            "revenue_usd": 0.0,
             "currency": None,
         }
     )
@@ -104,6 +107,9 @@ def main() -> None:
     # fallback estatico. Se publica en quality_flags: el fallback existe, pero
     # queda contado, no invisible.
     fx_methods: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    # Lo mismo para USD, que tiene MAS fallback: un lote EUR sin fecha es exacto
+    # en euros pero no tiene mes con el que pasarlo a dolares.
+    fx_methods_usd: dict[str, int] = defaultdict(int)
     # Venta directa permanente (p.ej. "tienda-online" de Duran): no es una
     # subasta, asi que no tiene fecha. Se contabiliza aparte para no
     # confundirla con lotes a los que si deberia haberse podido datar.
@@ -134,10 +140,14 @@ def main() -> None:
         month, _month_method = extract_month(row.get("auction_start_date"), aid_raw)
         if sold:
             price_eur, fx_method = to_eur_at(price, currency, month)
+            price_usd, fx_method_usd = to_usd_at(price, currency, month)
         else:
             price_eur, fx_method = None, "monthly"
+            price_usd, fx_method_usd = None, "monthly"
         if sold and price is not None:
             fx_methods[house][fx_method] += 1
+            if fx_method_usd == "fallback_static":
+                fx_methods_usd[house] += 1
             if price_eur is None:
                 unconvertible[str(currency)] += 1
 
@@ -189,6 +199,11 @@ def main() -> None:
                 a["revenue_eur"] += price_eur
                 py["revenue_eur"] += price_eur
                 pyh["revenue_eur"] += price_eur
+            if price_usd is not None:
+                h["revenue_usd"] += price_usd
+                a["revenue_usd"] += price_usd
+                py["revenue_usd"] += price_usd
+                pyh["revenue_usd"] += price_usd
 
     # --- agg_house_metrics --------------------------------------------------
     house_rows = []
@@ -206,6 +221,7 @@ def main() -> None:
                 "currency": currency,
                 "revenue_native": round(m["revenue_native"], 2),
                 "revenue_eur": round(m["revenue_eur"], 2),
+                "revenue_usd": round(m["revenue_usd"], 2),
                 # Ya no hay una unica tasa por moneda: se aplica la del mes de
                 # cada subasta. Se publica el recuento de metodos en su lugar.
                 "fx_method_counts": dict(fx_methods.get(house, {})),
@@ -216,6 +232,9 @@ def main() -> None:
                 ),
                 "avg_sold_price_eur": (
                     round(m["revenue_eur"] / lots_sold, 2) if lots_sold else None
+                ),
+                "avg_sold_price_usd": (
+                    round(m["revenue_usd"] / lots_sold, 2) if lots_sold else None
                 ),
             }
         )
@@ -237,6 +256,7 @@ def main() -> None:
                 "currency": m["currency"],
                 "revenue_native": round(m["revenue_native"], 2),
                 "revenue_eur": round(m["revenue_eur"], 2),
+                "revenue_usd": round(m["revenue_usd"], 2),
             }
         )
     _write_jsonl(GOLD_ROOT / "agg_auction_metrics.jsonl", auction_rows)
@@ -256,6 +276,7 @@ def main() -> None:
                 "lots_sold": m["lots_sold"],
                 "sell_through_rate": round(m["lots_sold"] / offered, 4),
                 "revenue_eur": round(m["revenue_eur"], 2),
+                "revenue_usd": round(m["revenue_usd"], 2),
             }
         )
     _write_jsonl(GOLD_ROOT / "agg_lots_by_year.jsonl", year_rows)
@@ -275,12 +296,14 @@ def main() -> None:
                 "currency": m["currency"],
                 "revenue_native": round(m["revenue_native"], 2),
                 "revenue_eur": round(m["revenue_eur"], 2),
+                "revenue_usd": round(m["revenue_usd"], 2),
             }
         )
     _write_jsonl(GOLD_ROOT / "agg_lots_by_year_by_house.jsonl", year_house_rows)
 
     # --- quality_flags: las salvedades que el informe debe mostrar -----------
     total_fallback = sum(m.get("fallback_static", 0) for m in fx_methods.values())
+    total_fallback_usd = sum(fx_methods_usd.values())
     flags = [
         {
             "level": "info",
@@ -288,6 +311,9 @@ def main() -> None:
             "message": fx_note(total_fallback),
             "fx_as_of": fx_as_of(),
             "fx_fallback_lots": total_fallback,
+            # Gemelos para usd.html (ver pipelines/analytics/app/currency.py).
+            "message_usd": fx_note(total_fallback_usd, "USD"),
+            "fx_fallback_lots_usd": total_fallback_usd,
         },
         {
             # Este aviso ERA un warn: con una tasa unica aplicada a doce anios,
@@ -301,6 +327,12 @@ def main() -> None:
             "fx_as_of": fx_as_of(),
             "message": (
                 "Las series por año en euros usan la tasa media del mes de cada "
+                "subasta, no una tasa única: comparar años dentro de una misma casa "
+                "ya es válido. La media mensual no es la tasa del día exacto del "
+                "martillo, así que el importe en moneda nativa sigue siendo el exacto."
+            ),
+            "message_usd": (
+                "Las series por año en dólares usan la tasa media del mes de cada "
                 "subasta, no una tasa única: comparar años dentro de una misma casa "
                 "ya es válido. La media mensual no es la tasa del día exacto del "
                 "martillo, así que el importe en moneda nativa sigue siendo el exacto."

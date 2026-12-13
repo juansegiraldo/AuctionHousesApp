@@ -125,15 +125,41 @@ def to_eur_at(
     return to_eur(amount, currency), "fallback_static"
 
 
+def to_usd_at(
+    amount: Optional[float],
+    currency: Optional[str],
+    when: Optional[str],
+) -> tuple[Optional[float], str]:
+    """Convierte a USD con la tasa del mes de la subasta, cruzando por el EUR.
+
+    USD = nativo x tasa_a_EUR[moneda][mes] / tasa_a_EUR[USD][mes]: las dos
+    tasas son del MISMO mes, asi que el cruce es el del mercado de ese mes.
+    Mismo contrato que to_eur_at(): devuelve (importe, method).
+
+    Diferencia que importa: en EUR un lote de Duran sin fecha es exacto (no hay
+    nada que convertir); en USD no. Esos lotes no tienen mes, asi que van con la
+    tasa estatica de fx.yaml y se marcan "fallback_static" para contarlos.
+    """
+    if currency and currency.upper() == "USD":
+        return (None if amount is None else round(float(amount), 2)), "monthly"
+    eur, method = to_eur_at(amount, currency, when)
+    if eur is None:
+        return None, method
+    usd_rate = rate_for_month("USD", when)
+    if usd_rate is None:
+        return round(eur / rate_for("USD"), 2), "fallback_static"
+    return round(eur / usd_rate, 2), method
+
+
 def fx_as_of() -> str:
     return str(load_fx().get("as_of", "desconocida"))
 
 
-def fx_note(fallback_lots: Optional[int] = None) -> str:
+def fx_note(fallback_lots: Optional[int] = None, target: str = "EUR") -> str:
     """Texto de descargo para mostrar en el informe."""
     first, last = fx_history_range()
     note = (
-        f"Conversion a EUR con la tasa media del MES de cada subasta "
+        f"Conversion a {target} con la tasa media del MES de cada subasta "
         f"({first} a {last}). Fuentes: BCE (EUR/USD y EUR/MXN) y TRM de la "
         "Superfinanciera de Colombia (USD/COP). "
         "Sirve para comparar casas entre si, no para valoracion contable."

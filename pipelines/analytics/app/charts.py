@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 
+from pipelines.analytics.app import currency
 from pipelines.analytics.app.format import (
     esc,
     eur,
@@ -181,7 +182,7 @@ def scatter_chart(points: list[dict]) -> str:
     ]
 
     # Diagonales de isovolumen: lotes x precio = constante.
-    for v, lab in ((1e5, "100 k€"), (1e6, "1 M€")):
+    for v, lab in ((1e5, money(1e5)), (1e6, money(1e6))):
         x_a, x_b = min(xs), max(xs)
         y_a, y_b = v / x_a, v / x_b
         if not (min(ys) <= y_a <= max(ys) or min(ys) <= y_b <= max(ys)):

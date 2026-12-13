@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from pipelines.analytics.app import currency
 from pipelines.analytics.app.format import (
     esc,
     eur,
@@ -20,12 +21,14 @@ WORLD_PATH = Path(__file__).resolve().parents[3] / "pipelines" / "config" / "wor
 # leer la leyenda dos veces, y no cambia de significado al reconstruir el dato.
 # Con la cola tan larga, una escala lineal pintaria dos paises azules y el
 # resto del mundo del mismo celeste.
+# Las fronteras son las mismas en usd.html, leidas en dolares; {M} y {k} se
+# rellenan con el sufijo de la moneda que se pinta (app/currency.py).
 MAP_BINS = [
-    (5e6, "q5", "5 M€ o más"),
-    (1e6, "q4", "1–5 M€"),
-    (1e5, "q3", "100 k€–1 M€"),
-    (1e4, "q2", "10–100 k€"),
-    (0.0, "q1", "Menos de 10 k€"),
+    (5e6, "q5", "5{M} o más"),
+    (1e6, "q4", "1–5{M}"),
+    (1e5, "q3", "100{k}–1{M}"),
+    (1e4, "q2", "10–100{k}"),
+    (0.0, "q1", "Menos de 10{k}"),
 ]
 
 # Encuadres en coordenadas ya proyectadas (Equal Earth, ver
@@ -88,7 +91,8 @@ def world_map(countries: list[dict], world: dict | None = None) -> tuple[str, li
         for key, label, v in MAP_VIEWS
     ) + "</div>"
     legend = "<div class='legend'>" + "".join(
-        f"<span class='key'><i class='{cls}'></i>{esc(label)}</span>"
+        f"<span class='key'><i class='{cls}'></i>"
+        f"{esc(label.format(M=currency.CUR.big, k=currency.CUR.kilo))}</span>"
         for _, cls, label in reversed(MAP_BINS)
     ) + "<span class='key'><i class='nd'></i>Sin ventas</span></div>"
     return zoom + svg + legend, missing

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pipelines.analytics.app import currency
 from pipelines.analytics.app.charts import (
     bar_chart,
     bar_line_chart,
@@ -161,7 +162,7 @@ def artist_card(a: dict, lots: list[dict]) -> str:
         + (f"<p class='acard-note'>{chips} {esc(KIND_NOTE.get(kind, ''))}</p>" if chips else "")
         + lot_table
         + fold_note
-        + "<p class='caveat'>Los importes en euros usan la tasa del mes de la subasta; "
+        + f"<p class='caveat'>Los importes en {currency.CUR.word} usan la tasa del mes de la subasta; "
           "el precio en la moneda de la casa es el exacto.</p>"
         "</div>"
     )

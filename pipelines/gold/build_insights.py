@@ -28,7 +28,7 @@ import orjson
 
 from pipelines.shared.artist_key import artist_fold, attribution_type
 from pipelines.shared.artist_master import artist_years, country_es, format_life_years
-from pipelines.shared.fx import to_eur_at
+from pipelines.shared.fx import to_eur_at, to_usd_at
 from pipelines.shared.schema import extract_month, extract_year, is_sold
 from scraping.common.atomic import atomic_write
 
@@ -167,7 +167,9 @@ def build_insights() -> dict:
             "lots_offered": 0,
             "lots_sold": 0,
             "revenue_eur": 0.0,
+            "revenue_usd": 0.0,
             "top_price_eur": 0.0,
+            "top_price_usd": 0.0,
             "top_lot_title": None,
             "top_lot_url": None,
             "country_birth": None,
@@ -177,7 +179,7 @@ def build_insights() -> dict:
             # Desglose por casa para el filtro de la app: sin el, filtrar por
             # Duran ensenaria a Botero con lo vendido en Bogota sumado.
             "by_house": defaultdict(
-                lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0}
+                lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0, "revenue_usd": 0.0}
             ),
             # Anios con al menos un lote, para el rango de actividad de la ficha.
             "years": set(),
@@ -189,6 +191,7 @@ def build_insights() -> dict:
             "lots_offered": 0,
             "lots_sold": 0,
             "revenue_eur": 0.0,
+            "revenue_usd": 0.0,
             "artists": set(),
             "houses": set(),
             "top_artist": None,
@@ -200,10 +203,11 @@ def build_insights() -> dict:
     # los 4 primeros caracteres solo leeria el ISO de Bogota y tiraria en
     # silencio los 40.442 lotes de Duran ("Octubre 2014").
     country_year: dict[tuple, dict] = defaultdict(
-        lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0, "houses": set()}
+        lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0, "revenue_usd": 0.0,
+                 "houses": set()}
     )
     cats: dict[str, dict] = defaultdict(
-        lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0}
+        lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0, "revenue_usd": 0.0}
     )
     # Detalle lote a lote de los artistas con identidad, para que el informe
     # pueda exportar el drill-down y cualquiera audite de donde sale cada euro
@@ -216,9 +220,10 @@ def build_insights() -> dict:
         lambda: {"below": 0, "within": 0, "above": 0}
     )
     months: dict[str, dict] = defaultdict(
-        lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0}
+        lambda: {"lots_offered": 0, "lots_sold": 0, "revenue_eur": 0.0, "revenue_usd": 0.0}
     )
     prices_eur: list[float] = []
+    prices_usd: list[float] = []
     # Distribucion por tramo de precio: donde esta el volumen vs donde el dinero.
     bands = [
         ("0-100", 0, 100),
@@ -230,6 +235,11 @@ def build_insights() -> dict:
     ]
     band_stats: dict[str, dict] = {
         b[0]: {"lots": 0, "revenue_eur": 0.0} for b in bands
+    }
+    # Mismas fronteras leidas en dolares: un lote de 4.800 EUR cae en "1k-5k"
+    # en euros y en "5k-25k" en USD. No se puede derivar de los tramos en EUR.
+    band_stats_usd: dict[str, dict] = {
+        b[0]: {"lots": 0, "revenue_usd": 0.0} for b in bands
     }
 
     total = 0
@@ -255,8 +265,9 @@ def build_insights() -> dict:
                     r.get("auction_start_date"), r.get("auction_id") or ""
                 )
                 eur, _fx_method = to_eur_at(price, currency, month)
+                usd, _fx_method = to_usd_at(price, currency, month)
             else:
-                eur = None
+                eur = usd = None
 
             # --- categorias ---
             cat = key2cat.get(r.get("dedupe_key")) or "other"
@@ -266,6 +277,7 @@ def build_insights() -> dict:
                 c["lots_sold"] += 1
                 if eur:
                     c["revenue_eur"] += eur
+                    c["revenue_usd"] += usd
 
             # --- artistas ---
             # attribution_type lo escribe Silver (artist_resolve.py). Si el
@@ -287,6 +299,7 @@ def build_insights() -> dict:
                     bh["lots_sold"] += 1
                     if eur:
                         bh["revenue_eur"] += eur
+                        bh["revenue_usd"] += usd
                 a["years"].add(year)
                 if not a["artist_name"]:
                     a["artist_name"] = display
@@ -309,8 +322,12 @@ def build_insights() -> dict:
                     a["lots_sold"] += 1
                     if eur:
                         a["revenue_eur"] += eur
+                        a["revenue_usd"] += usd
                         if eur > a["top_price_eur"]:
                             a["top_price_eur"] = eur
+                            # El USD del MISMO lote record, para que cifra y
+                            # titulo sigan hablando de la misma obra.
+                            a["top_price_usd"] = usd
                             a["top_lot_title"] = r.get("lot_title")
                             a["top_lot_url"] = r.get("lot_url")
 
@@ -326,6 +343,7 @@ def build_insights() -> dict:
                     c_row["lots_sold"] += 1
                     if eur:
                         c_row["revenue_eur"] += eur
+                        c_row["revenue_usd"] += usd
 
                 # --- pais x anio, para el mapa de calor ---
                 # Mismo grano que el agregado de paises de arriba, partido por
@@ -339,6 +357,7 @@ def build_insights() -> dict:
                     cy["lots_sold"] += 1
                     if eur:
                         cy["revenue_eur"] += eur
+                        cy["revenue_usd"] += usd
 
                 # --- detalle para el drill-down ---
                 # Antes solo entraban los lotes con artist_country_birth, y eso
@@ -365,6 +384,7 @@ def build_insights() -> dict:
                         "price_sold": price,
                         "currency": currency,
                         "price_sold_eur": eur,
+                        "price_sold_usd": usd,
                         "lot_url": r.get("lot_url"),
                     }
                 )
@@ -389,6 +409,12 @@ def build_insights() -> dict:
                         band_stats[label]["lots"] += 1
                         band_stats[label]["revenue_eur"] += eur
                         break
+                prices_usd.append(usd)
+                for label, lo, hi in bands:
+                    if lo <= usd < hi:
+                        band_stats_usd[label]["lots"] += 1
+                        band_stats_usd[label]["revenue_usd"] += usd
+                        break
 
             # --- estacionalidad: solo con fecha real, no con anio inferido ---
             start = r.get("auction_start_date") or ""
@@ -400,6 +426,7 @@ def build_insights() -> dict:
                     m["lots_sold"] += 1
                     if eur:
                         m["revenue_eur"] += eur
+                        m["revenue_usd"] += usd
 
     # ---------- serializacion ----------
     artist_rows = []
@@ -462,7 +489,8 @@ def build_insights() -> dict:
                 "resolution": a["resolution"],
                 "houses": sorted(h for h in a["houses"] if h),
                 "by_house": {
-                    h: {**v, "revenue_eur": round(v["revenue_eur"], 2)}
+                    h: {**v, "revenue_eur": round(v["revenue_eur"], 2),
+                        "revenue_usd": round(v["revenue_usd"], 2)}
                     for h, v in sorted(a["by_house"].items()) if h
                 },
                 "lots_offered": a["lots_offered"],
@@ -471,10 +499,15 @@ def build_insights() -> dict:
                 if a["lots_offered"]
                 else None,
                 "revenue_eur": round(a["revenue_eur"], 2),
+                "revenue_usd": round(a["revenue_usd"], 2),
                 "avg_sold_price_eur": round(a["revenue_eur"] / a["lots_sold"], 2)
                 if a["lots_sold"]
                 else None,
+                "avg_sold_price_usd": round(a["revenue_usd"] / a["lots_sold"], 2)
+                if a["lots_sold"]
+                else None,
                 "top_price_eur": round(a["top_price_eur"], 2),
+                "top_price_usd": round(a["top_price_usd"], 2),
                 "top_lot_title": a["top_lot_title"],
                 "top_lot_url": a["top_lot_url"],
             }
@@ -499,7 +532,11 @@ def build_insights() -> dict:
                 if c["lots_offered"]
                 else None,
                 "revenue_eur": round(c["revenue_eur"], 2),
+                "revenue_usd": round(c["revenue_usd"], 2),
                 "avg_sold_price_eur": round(c["revenue_eur"] / c["lots_sold"], 2)
+                if c["lots_sold"]
+                else None,
+                "avg_sold_price_usd": round(c["revenue_usd"] / c["lots_sold"], 2)
                 if c["lots_sold"]
                 else None,
                 "top_artist": top_artist_by_country.get(code),
@@ -521,6 +558,7 @@ def build_insights() -> dict:
             "lots_offered": v["lots_offered"],
             "lots_sold": v["lots_sold"],
             "revenue_eur": round(v["revenue_eur"], 2),
+            "revenue_usd": round(v["revenue_usd"], 2),
             "houses": sorted(h for h in v["houses"] if h),
         }
         for (code, year, method), v in country_year.items()
@@ -538,6 +576,7 @@ def build_insights() -> dict:
             "lots_offered": 0,
             "lots_sold": 0,
             "revenue_eur": 0.0,
+            "revenue_usd": 0.0,
             "top_artist": None,
         }
     )
@@ -551,6 +590,7 @@ def build_insights() -> dict:
         g["lots_offered"] += row["lots_offered"]
         g["lots_sold"] += row["lots_sold"]
         g["revenue_eur"] += row["revenue_eur"]
+        g["revenue_usd"] += row["revenue_usd"]
         # artist_rows ya viene ordenado por ingresos, asi que el primero que
         # cae en cada decada es el de mayor volumen.
         if g["top_artist"] is None:
@@ -565,7 +605,11 @@ def build_insights() -> dict:
             "lots_offered": v["lots_offered"],
             "lots_sold": v["lots_sold"],
             "revenue_eur": round(v["revenue_eur"], 2),
+            "revenue_usd": round(v["revenue_usd"], 2),
             "avg_sold_price_eur": round(v["revenue_eur"] / v["lots_sold"], 2)
+            if v["lots_sold"]
+            else None,
+            "avg_sold_price_usd": round(v["revenue_usd"] / v["lots_sold"], 2)
             if v["lots_sold"]
             else None,
             "top_artist": v["top_artist"],
@@ -584,7 +628,11 @@ def build_insights() -> dict:
             if v["lots_offered"]
             else None,
             "revenue_eur": round(v["revenue_eur"], 2),
+            "revenue_usd": round(v["revenue_usd"], 2),
             "avg_sold_price_eur": round(v["revenue_eur"] / v["lots_sold"], 2)
+            if v["lots_sold"]
+            else None,
+            "avg_sold_price_usd": round(v["revenue_usd"] / v["lots_sold"], 2)
             if v["lots_sold"]
             else None,
         }
@@ -598,39 +646,45 @@ def build_insights() -> dict:
             "lots_offered": v["lots_offered"],
             "lots_sold": v["lots_sold"],
             "revenue_eur": round(v["revenue_eur"], 2),
+            "revenue_usd": round(v["revenue_usd"], 2),
         }
         for k, v in sorted(months.items())
     ]
 
-    prices_eur.sort()
+    def distribution(prices: list[float], stats: dict[str, dict], cur: str) -> dict:
+        """Percentiles y tramos de una moneda. Se calcula entero por moneda: el
+        percentil en USD no es el de EUR por un factor (cada lote tiene su mes)."""
+        prices = sorted(prices)
 
-    def pct(p: float):
-        if not prices_eur:
-            return None
-        idx = min(int(p * len(prices_eur)), len(prices_eur) - 1)
-        return round(prices_eur[idx], 2)
+        def pct(p: float):
+            if not prices:
+                return None
+            idx = min(int(p * len(prices)), len(prices) - 1)
+            return round(prices[idx], 2)
 
-    band_rows = [
-        {
-            "band": label,
-            "lots": band_stats[label]["lots"],
-            "revenue_eur": round(band_stats[label]["revenue_eur"], 2),
+        return {
+            "count": len(prices),
+            "p25": pct(0.25),
+            "median": pct(0.50),
+            "p75": pct(0.75),
+            "p90": pct(0.90),
+            "p95": pct(0.95),
+            "p99": pct(0.99),
+            "max": round(prices[-1], 2) if prices else None,
+            "bands": [
+                {
+                    "band": label,
+                    "lots": stats[label]["lots"],
+                    f"revenue_{cur}": round(stats[label][f"revenue_{cur}"], 2),
+                }
+                for label, _, _ in bands
+            ],
         }
-        for label, _, _ in bands
-    ]
 
     est_total = sum(est.values())
-    price_dist = {
-        "count": len(prices_eur),
-        "p25": pct(0.25),
-        "median": pct(0.50),
-        "p75": pct(0.75),
-        "p90": pct(0.90),
-        "p95": pct(0.95),
-        "p99": pct(0.99),
-        "max": round(prices_eur[-1], 2) if prices_eur else None,
-        "bands": band_rows,
-    }
+    price_dist = distribution(prices_eur, band_stats, "eur")
+    # Gemelo completo en dolares; report_gold lo publica como price_distribution_usd.
+    price_dist["usd"] = distribution(prices_usd, band_stats_usd, "usd")
     estimate_accuracy = {
         "total_with_estimate": est_total,
         "below": est["below"],
