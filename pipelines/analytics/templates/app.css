@@ -94,6 +94,10 @@ svg.scrub{touch-action:pan-y;cursor:crosshair;border-radius:8px}
 .chart .s4{fill:var(--s4)}
 .chart .bar,.chart .pt,.chart .hm{transition:opacity .15s}
 .chart .hit{fill:transparent}
+[data-home] .hit{cursor:pointer}
+/* Anios marcados en la portada: en su propia fila, o estrecha los chips. */
+#home-years{order:9;flex:0 0 100%;justify-content:flex-start}
+.chart .bar.off{opacity:.22}
 .chart .base{stroke:var(--line);stroke-width:1}
 .chart .axis{font-family:var(--sans);font-size:10px;fill:var(--ink-soft)}
 .chart .guide{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 2;opacity:0;pointer-events:none}

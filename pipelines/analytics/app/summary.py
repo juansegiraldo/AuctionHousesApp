@@ -29,6 +29,7 @@ from pipelines.analytics.render_html import (
     MONTH_LABELS,
 )
 from pipelines.shared.fx import fx_note
+from pipelines.shared.schema import extract_year
 
 
 def build_kpis(rep: dict) -> str:
@@ -146,8 +147,12 @@ def home_data(rep: dict) -> dict:
     multicasa) y para el CSV de la portada. Solo euros: es lo unico sumable."""
     est = {e.get("house_slug"): e for e in (rep.get("estimate_accuracy") or {}).get("by_house", [])}
     auctions: dict[str, int] = {}
+    # Subastas por casa y anio, para el filtro de anios de la portada.
+    auc_year: dict[tuple, int] = {}
     for a in rep.get("by_auction", []):
         auctions[a.get("house_slug")] = auctions.get(a.get("house_slug"), 0) + 1
+        k = (a.get("house_slug"), extract_year(a.get("auction_start_date"), a.get("auction_id"))[0])
+        auc_year[k] = auc_year.get(k, 0) + 1
     return {
         "ph": PLOT_H,
         "houses": {
@@ -162,7 +167,8 @@ def home_data(rep: dict) -> dict:
         },
         "years": [
             {"h": r.get("house_slug"), "y": str(r.get("year")), "offered": r.get("lots_offered") or 0,
-             "sold": r.get("lots_sold") or 0, "rev": r.get("revenue_eur") or 0}
+             "sold": r.get("lots_sold") or 0, "rev": r.get("revenue_eur") or 0,
+             "auc": auc_year.get((r.get("house_slug"), str(r.get("year"))), 0)}
             for r in rep.get("by_year_by_house", [])
         ],
     }
@@ -174,7 +180,7 @@ def build_summary(rep: dict, span: str, dek: str, houses: list[str]) -> str:
     hero = chart_card(
         stacked_chart(by_yh, houses, grow=True) + house_legend(houses),
         money(s["total_revenue_eur"]),
-        f"Vendido {span}, en {num(s['total_sold'])} lotes. Desliza el dedo por los años.",
+        f"Vendido {span}, en {num(s['total_sold'])} lotes. Desliza el dedo por los años; toca uno o varios para filtrar.",
         cls="hero", n=s["total_revenue_eur"],
         extra=notes(
             f"Volumen adjudicado convertido a {currency.CUR.word} con la tasa del mes de cada subasta. "
@@ -189,6 +195,8 @@ def build_summary(rep: dict, span: str, dek: str, houses: list[str]) -> str:
         + "".join(f"<label class='chip'><input type='checkbox' value='{esc(h)}'>"
                   f"{esc(short_house(h))}</label>" for h in houses)
         + "</div>"
+        # Anios marcados tocando las barras; este boton los quita.
+        "<button type='button' class='btn' id='home-years' hidden></button>"
         f"<button type='button' class='btn' id='home-dl' aria-label='Descargar en CSV'>"
         f"{ICON_DL}<span>CSV</span></button></div>"
     ) if houses else ""
