@@ -97,3 +97,41 @@ def test_artist_filters_in_browser(page):
     assert _value(page, "house-filter") == "Todas"
 
     assert page.errors == []
+
+
+def _money(page, sel) -> str:
+    return page.locator(sel).inner_text()
+
+
+def test_home_year_filter_in_browser(base_url, page):
+    """Portada: con Morton marcado, tocar barras de anios filtra lo de debajo
+    (titular y tarjetas) a esos anios; el boton de anios lo quita."""
+    page.goto(f"{base_url}/index.html#resumen")
+    page.click("#home-house label:has-text('Morton')")
+    one = page.locator("[data-home='morton_subastas']")
+    assert one.is_visible()
+    hits = one.locator("svg .hit")
+    first = hits.nth(0).get_attribute("data-l")
+    hits.nth(0).click(force=True)
+
+    multi = page.locator("[data-home='*']")
+    assert multi.is_visible() and not one.is_visible()
+    assert first in multi.locator(".ro-l").inner_text()
+    assert "Morton" in multi.locator(".ro-l").inner_text()
+    sold_1 = _n(page, "#hm-sold")
+    assert sold_1 > 0
+    assert not page.locator("#hm-est").is_visible()  # sin desglose por anio
+    assert page.locator("#home-years").is_visible()
+
+    # Un segundo anio suma; volver a tocarlo lo quita.
+    yrs = [h.get_attribute("data-l") for h in multi.locator("svg .hit").all()]
+    other = next(y for y in reversed(yrs) if y != first)
+    multi.locator(f"svg .hit[data-l='{other}']").click(force=True)
+    sold_2 = _n(page, "#hm-sold")
+    assert sold_2 >= sold_1
+    multi.locator(f"svg .hit[data-l='{other}']").click(force=True)
+    assert _n(page, "#hm-sold") == sold_1
+
+    page.click("#home-years")
+    assert one.is_visible() and not page.locator("#home-years").is_visible()
+    assert page.errors == []

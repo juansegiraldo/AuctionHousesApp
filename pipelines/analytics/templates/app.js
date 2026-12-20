@@ -753,50 +753,104 @@
         if (hit) { hit.dataset.v = money(tot); hit.dataset.d = parts.join(', '); }
       }
     }
+    // Anios marcados tocando las barras (vacio = todos). Los filtra todo lo
+    // de debajo: titular y tarjetas se suman desde HOME.years en el bloque '*',
+    // tambien con una sola casa, porque los bloques por casa vienen fijos de Python.
+    var years = [];
+    var ybtn = document.getElementById('home-years');
+    function inYears(y) { return !years.length || years.indexOf(y) >= 0; }
+    function and(xs) {
+      return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1];
+    }
     function fill(on) {
       var t = {sold: 0, offered: 0, rev: 0, auctions: 0, above: 0, est: 0}, k;
-      on.forEach(function (h) { for (k in t) t[k] += (HOME.houses[h] || {})[k] || 0; });
-      var years = [], undated = 0;
-      HOME.years.forEach(function (r) {
-        if (on.indexOf(r.h) < 0) return;
-        if (/^\d+$/.test(r.y)) years.push(+r.y); else undated += r.rev;
-      });
-      var names = on.map(function (h) { return (HOME.houses[h] || {}).label || h; });
-      var span = years.length ? ' entre ' + Math.min.apply(null, years) + ' y ' +
-        Math.max.apply(null, years) : '';
+      var dated = [], undated = 0;
+      if (years.length) {
+        HOME.years.forEach(function (r) {
+          if (on.indexOf(r.h) < 0 || years.indexOf(r.y) < 0) return;
+          t.sold += r.sold; t.offered += r.offered; t.rev += r.rev; t.auctions += r.auc;
+        });
+      } else {
+        on.forEach(function (h) { for (k in t) t[k] += (HOME.houses[h] || {})[k] || 0; });
+        HOME.years.forEach(function (r) {
+          if (on.indexOf(r.h) < 0) return;
+          if (/^\d+$/.test(r.y)) dated.push(+r.y); else undated += r.rev;
+        });
+      }
+      var names = on.length === all().length ? [] :
+        on.map(function (h) { return (HOME.houses[h] || {}).label || h; });
+      var when = years.length ? ' en ' + and(years.slice().sort()) : dated.length
+        ? ' entre ' + Math.min.apply(null, dated) + ' y ' + Math.max.apply(null, dated) : '';
       var rv = multi.querySelector('.ro-v'), rl = multi.querySelector('.ro-l');
       rv.textContent = rv.dataset.d = money(t.rev);
-      rl.textContent = rl.dataset.d = 'Vendido por ' + names.slice(0, -1).join(', ') +
-        ' y ' + names[names.length - 1] + span + ', en ' + miles(t.sold) + ' lotes.';
+      rl.textContent = rl.dataset.d = 'Vendido' + (names.length ? ' por ' + and(names) : '') +
+        when + ', en ' + miles(t.sold) + ' lotes.';
       set('hm-undated', undated ? money(undated) + ' corresponden a lotes sin año y no ' +
           'están en el gráfico; sí en el total.' : '');
       set('hm-sold', miles(t.sold));
       set('hm-sold-n', pc(t.sold, t.offered) + ' de ' + miles(t.offered) + ' ofertados');
       set('hm-avg', t.sold ? unit(t.rev / t.sold) : '—');
       set('hm-avg-n', 'Por lote vendido, en ' + C.word);
+      // Gold no desglosa la estimacion por anio: se oculta antes que mentir.
+      var est = document.getElementById('hm-est').closest('.kpi');
+      est.hidden = years.length > 0;
       set('hm-est', pc(t.above, t.est));
       set('hm-est-n', 'De ' + miles(t.est) + ' lotes con estimación');
       set('hm-auc', miles(t.auctions));
-      set('hm-auc-n', 'En ' + on.length + ' casas');
+      set('hm-auc-n', 'En ' + on.length + (on.length === 1 ? ' casa' : ' casas'));
       var svg = multi.querySelector('svg');
       if (svg) restack(svg, on);
       [].slice.call(multi.querySelectorAll('.key[data-h]')).forEach(function (k) {
         k.hidden = on.indexOf(k.dataset.h) < 0;
       });
     }
-    box.addEventListener('change', function () {
+    // Atenua las columnas de los anios no elegidos, en todas las portadas.
+    function mark() {
+      blocks.forEach(function (b) {
+        var svg = b.querySelector('svg');
+        if (!svg) return;
+        var col = {};
+        [].slice.call(svg.querySelectorAll('.hit')).forEach(function (h) { col[h.dataset.col] = h.dataset.l; });
+        [].slice.call(svg.querySelectorAll('rect.bar')).forEach(function (r) {
+          r.classList.toggle('off', !inYears(col[r.dataset.col]));
+        });
+      });
+      if (ybtn) {
+        ybtn.hidden = !years.length;
+        ybtn.textContent = and(years.slice().sort()) + ' ✕';
+        ybtn.setAttribute('aria-label', 'Quitar el filtro de años');
+      }
+    }
+    function update() {
       var on = chosen();
-      var key = on.length === 0 ? '' : on.length === 1 ? on[0] : '*';
+      var key = years.length && multi ? '*' :
+        on.length === 0 ? '' : on.length === 1 ? on[0] : '*';
       blocks.forEach(function (b) { b.hidden = b.dataset.home !== key; });
-      if (key === '*' && multi) fill(on);
+      if (key === '*') fill(on.length ? on : all());
+      mark();
+    }
+    box.addEventListener('change', update);
+    // Un toque (no un arrastre) en una columna marca o desmarca su anio.
+    blocks.forEach(function (b) {
+      var svg = b.querySelector('svg');
+      if (!svg || !multi) return;
+      svg.addEventListener('click', function (ev) {
+        var hit = ev.target.closest && ev.target.closest('.hit');
+        var y = hit && hit.dataset.l;
+        if (!y || !/^\d+$/.test(y)) return;
+        var i = years.indexOf(y);
+        if (i >= 0) years.splice(i, 1); else years.push(y);
+        update();
+      });
     });
+    if (ybtn) ybtn.addEventListener('click', function () { years = []; update(); });
     // CSV de la portada: anio x casa de lo elegido (todas si no hay eleccion).
     var dl = document.getElementById('home-dl');
     if (dl) dl.addEventListener('click', function () {
       var on = chosen();
-      var tag = on.length ? on.join('-') : 'todas';
+      var tag = (on.length ? on.join('-') : 'todas') + (years.length ? '-' + years.sort().join('-') : '');
       if (!on.length) on = all();
-      var rows = HOME.years.filter(function (r) { return on.indexOf(r.h) >= 0; })
+      var rows = HOME.years.filter(function (r) { return on.indexOf(r.h) >= 0 && inYears(r.y); })
         .map(function (r) {
           return [(HOME.houses[r.h] || {}).label || r.h, r.y, r.offered, r.sold,
                   r.offered ? (r.sold / r.offered * 100).toFixed(1) : '', r.rev];
