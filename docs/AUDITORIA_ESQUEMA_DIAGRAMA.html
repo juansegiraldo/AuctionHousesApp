@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de datos propuesto: app del mercado del arte</title>
+<style>
+  :root { --bg:#f7f6f3; --card:#fff; --ink:#1f2328; --mute:#5c6470; --line:#d6d3cc;
+          --hoy:#e7eef8; --hoyb:#5b7fb3; --nuevo:#eef6ec; --nuevob:#4f8a46; --clave:#fff4e0; --claveb:#b7791f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  p.lead { color:var(--mute); margin:0 0 20px; max-width:820px; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; margin:0 0 22px; font-size:13px; color:var(--mute); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:14px; height:14px; border-radius:3px; border:2px solid; display:inline-block; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; align-items:start; }
+  @media (max-width:900px){ .flow { grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .flow { grid-template-columns:1fr; } }
+  .col h2 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+  .t { background:var(--card); border:2px solid var(--nuevob); background:var(--nuevo); border-radius:10px; padding:10px 12px; margin:0 0 12px; }
+  .t.hoy { border-color:var(--hoyb); background:var(--hoy); }
+  .t.clave { border-color:var(--claveb); background:var(--clave); }
+  .t b { display:block; font-size:15px; }
+  .t .q { color:var(--mute); font-size:13px; margin:2px 0 6px; }
+  .t ul { margin:0; padding-left:16px; font-size:13px; }
+  .t .rel { margin-top:6px; font-size:12.5px; color:var(--ink); border-top:1px dashed var(--line); padding-top:6px; }
+  .t .fix { float:right; font-size:11px; color:var(--mute); }
+  .arrow { text-align:center; color:var(--mute); font-size:13px; margin:-4px 0 10px; }
+  section.notes { margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  section.notes h3 { margin:0 0 8px; font-size:16px; }
+  section.notes ol { margin:0; padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Modelo de datos propuesto para una app del mercado del arte</h1>
+  <p class="lead">Se lee de izquierda a derecha: lo que llega de las webs se archiva sin tocar, Python lo
+  limpia como hoy, y el resultado se guarda en tablas ordenadas que la app puede consultar.
+  Las etiquetas C1, C2... remiten a los hallazgos de <a href="AUDITORIA_ESQUEMA_ESCALA.md">la auditoría</a>.</p>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--hoy);border-color:var(--hoyb)"></i>Ya existe hoy</span>
+    <span><i class="sw" style="background:var(--clave);border-color:var(--claveb)"></i>Nueva y central para el salto de escala</span>
+    <span><i class="sw" style="background:var(--nuevo);border-color:var(--nuevob)"></i>Nueva, de apoyo</span>
+  </div>
+
+  <div class="flow">
+    <div class="col">
+      <h2>1. Archivo (no cambia)</h2>
+      <div class="t hoy"><b>raw_lots</b><div class="q">Una fotocopia de cada versión scrapeada</div>
+        <ul><li>casa, URL, huella del contenido</li><li>ficha completa en JSON</li><li>solo inserción</li></ul></div>
+      <div class="t hoy"><b>runs / rejects</b><div class="q">Libro de corridas y descartes</div></div>
+      <div class="arrow">Python limpia (reglas actuales) &darr; &rarr;</div>
+      <div class="t"><b>fuentes</b><span class="fix">C3</span><div class="q">Web propia, agregador, Excel</div>
+        <ul><li>LiveAuctioneers, Bidsquare...</li></ul></div>
+    </div>
+
+    <div class="col">
+      <h2>2. Dónde y cuándo</h2>
+      <div class="t clave"><b>casas</b><span class="fix">C1 M1</span><div class="q">Una casa de subastas</div>
+        <ul><li>país, ciudad</li><li>moneda</li><li>precio publicado: martillo o con prima</li></ul></div>
+      <div class="t clave"><b>subastas</b><span class="fix">C1 I1</span><div class="q">Un evento de venta</div>
+        <ul><li>fecha real + zona horaria</li><li>precisión de la fecha</li></ul>
+        <div class="rel">pertenece a una <b>casa</b></div></div>
+      <div class="t"><b>tasas_cambio</b><span class="fix">I3</span><div class="q">Una moneda en un día</div>
+        <ul><li>tasa a EUR, fuente</li></ul></div>
+    </div>
+
+    <div class="col">
+      <h2>3. Qué se vendió</h2>
+      <div class="t clave"><b>lotes</b><span class="fix">C1 C3 I2</span><div class="q">Una aparición de una obra en una subasta</div>
+        <ul><li>identificador interno propio</li><li>número, título</li><li>medidas en cm, técnica, categoría</li></ul>
+        <div class="rel">pertenece a una <b>subasta</b></div></div>
+      <div class="t"><b>lote_fuentes</b><span class="fix">C3</span><div class="q">"Este lote aparece aquí"</div>
+        <ul><li>fuente + URL + versión de raw_lots</li></ul>
+        <div class="rel">une <b>lotes</b> con <b>fuentes</b> y <b>raw_lots</b>; evita contar dos veces</div></div>
+      <div class="t clave"><b>resultados</b><span class="fix">C4</span><div class="q">El desenlace del lote</div>
+        <ul><li>estado: vendido, no vendido, retirado, post-venta...</li><li>precio + tipo (martillo / con prima)</li><li>prima, moneda</li></ul>
+        <div class="rel">uno por <b>lote</b>; se convierte con <b>tasas_cambio</b> del día</div></div>
+      <div class="t"><b>imagenes</b><span class="fix">I4</span><div class="q">Imagen archivada</div>
+        <ul><li>ruta propia, licencia</li></ul></div>
+    </div>
+
+    <div class="col">
+      <h2>4. Qué es y de quién</h2>
+      <div class="t clave"><b>obras</b><span class="fix">C2</span><div class="q">Una obra física, a lo largo del tiempo</div>
+        <ul><li>título normalizado, año, medidas</li></ul></div>
+      <div class="t"><b>lote_obra</b><span class="fix">C2</span><div class="q">"Este lote es esta obra"</div>
+        <ul><li>confianza, quién lo confirmó</li></ul>
+        <div class="rel">varios <b>lotes</b> = una <b>obra</b> vendida varias veces</div></div>
+      <div class="t clave"><b>artistas</b><span class="fix">C5</span><div class="q">Una persona o colectivo</div>
+        <ul><li>Wikidata, ULAN</li><li>país de nacimiento (ISO), años</li></ul></div>
+      <div class="t"><b>artista_nombres</b><span class="fix">C5</span><div class="q">Alias tal como lo escribe cada casa</div></div>
+      <div class="t"><b>lote_artistas</b><span class="fix">C5</span><div class="q">Quién participa en el lote</div>
+        <ul><li>papel: autor, según, grabador...</li><li>tipo de atribución</li></ul>
+        <div class="rel">permite <b>varios artistas</b> por lote</div></div>
+    </div>
+  </div>
+
+  <section class="notes">
+    <h3>Cómo leerlo</h3>
+    <ol>
+      <li>El archivo de la izquierda es el actual y no se toca: sigue siendo la prueba de dónde sale cada cifra.</li>
+      <li>Las cajas naranjas son las seis piezas sin las cuales no hay app de mercado: casas, subastas, lotes, resultados, obras y artistas.</li>
+      <li>La diferencia entre <b>lote</b> y <b>obra</b> es la idea central: un lote ocurre una vez; una obra puede aparecer en muchas subastas a lo largo de los años.</li>
+      <li>La URL deja de ser la identidad del lote y pasa a ser un dato en <b>lote_fuentes</b>; así el mismo lote visto en la web de la casa y en un agregador cuenta una sola vez.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
