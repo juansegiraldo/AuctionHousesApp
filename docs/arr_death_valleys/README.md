@@ -1,16 +1,16 @@
 # Derecho de reventa en México: obras vendidas en los *Death Valleys* (Morton Subastas, 2023-2026)
 
-Fecha del análisis: 21 de diciembre de 2026. Detalle completo, lote a lote: [lotes_death_valleys_morton.csv](lotes_death_valleys_morton.csv) (278 filas).
+Fecha del análisis: 21 de diciembre de 2026. Detalle completo, lote a lote: [lotes_death_valleys_morton.csv](lotes_death_valleys_morton.csv) (286 filas).
 
 > **Aviso.** Las regalías de este documento son **cálculos hipotéticos**. Suponen (1) la lectura no acumulativa del acuerdo tarifario del 19 de enero de 2023, (2) que la obra es elegible para el derecho de reventa y (3) que la base de cálculo es el precio de martillo. No son cantidades recaudadas ni pagadas. El objetivo es medir el efecto de la estructura tarifaria, no atribuir conducta alguna a la casa de subastas ni a los compradores.
 
 ## 1. Resumen
 
-- Desde el 20 de enero de 2023, Morton vendió **2.673 lotes de arte** en las 36 subastas de arte que tiene este proyecto (23-feb-2023 a 24-sep-2026).
-- **278 lotes (10,4 %)** se adjudicaron dentro de una de las tres zonas. En cada uno de ellos, el artista recibiría (en teoría) menos de lo que habría recibido si la obra se hubiera vendido al precio máximo del tramo anterior.
-- La diferencia hipotética suma **160.970 MXN** entre los 278 lotes. Por lote, va de 250 MXN a 1.800 MXN.
-- La zona más poblada en proporción es la **segunda (200.001-300.000 MXN)**: **la mitad (50,3 %) de todo lo vendido en el tramo del 2 %** cae dentro de la zona. Ahí la pérdida media es del 18 %, la más alta de las tres.
-- Si la base de cálculo fuera el **precio total que paga el comprador** (martillo + comisión del 25 % + IVA de la comisión), los lotes dentro de las zonas pasarían de 278 a **437 (16,3 %)**. Qué precio es "el precio de reventa" cambia mucho el resultado.
+- Desde el 20 de enero de 2023, Morton vendió **2.707 lotes de arte** en sus 37 subastas de arte (23-feb-2023 a 26-nov-2026). Es la única casa mexicana con resultados públicos que se pudieron leer (ver apartado 9).
+- **286 lotes (10,6 %)** se adjudicaron dentro de una de las tres zonas. En cada uno de ellos, el artista recibiría (en teoría) menos de lo que habría recibido si la obra se hubiera vendido al precio máximo del tramo anterior.
+- La diferencia hipotética suma **169.220 MXN** entre los 286 lotes. Por lote, va de 250 MXN a 1.800 MXN.
+- La zona más poblada en proporción es la **segunda (200.001-300.000 MXN)**: **la mitad (51,1 %) de todo lo vendido en el tramo del 2 %** cae dentro de la zona. Ahí la pérdida media es del 18 %, la más alta de las tres.
+- Si la base de cálculo fuera el **precio total que paga el comprador** (martillo + comisión del 25 % + IVA de la comisión), los lotes dentro de las zonas pasarían de 286 a **447 (16,5 %)**. Qué precio es "el precio de reventa" cambia mucho el resultado.
 
 ## 2. Las tres zonas
 
@@ -26,16 +26,16 @@ Fórmulas: regalía no acumulativa = precio x tasa del tramo; diferencia = regal
 
 | Zona | Lotes en la zona | % de todo lo vendido | % de lo vendido en ese tramo | Diferencia total (MXN) | Diferencia media |
 |---|---:|---:|---:|---:|---:|
-| DV1 | 166 | 6,2 % | 24,1 % de 688 (tramo 3 %) | 35.870 | 10,8 % |
-| DV2 | 91 | 3,4 % | 50,3 % de 181 (tramo 2 %) | 98.400 | 18,0 % |
-| DV3 | 21 | 0,8 % | 25,0 % de 84 (tramo 1,5 %) | 26.700 | 12,7 % |
-| **Total** | **278** | **10,4 %** | | **160.970** | |
+| DV1 | 167 | 6,2 % | 23,5 % de 712 (tramo 3 %) | 35.920 | 10,8 % |
+| DV2 | 95 | 3,5 % | 51,1 % de 186 (tramo 2 %) | 103.000 | 18,1 % |
+| DV3 | 24 | 0,9 % | 27,3 % de 88 (tramo 1,5 %) | 30.300 | 12,6 % |
+| **Total** | **286** | **10,6 %** | | **169.220** | |
 
-El 64 % de los lotes vendidos (1.720) se quedan en el primer tramo (hasta 50.000), donde no existe zona.
+El 64 % de los lotes vendidos (1.721) se quedan en el primer tramo (hasta 50.000), donde no existe zona.
 
 **Los precios se agrupan en cifras redondas.** En DV1, 157 de 166 lotes se adjudicaron exactamente a 55.000, 60.000 o 65.000 MXN, por los saltos de puja. En DV2, los precios más comunes son 220.000 (18 lotes), 280.000 (13) y 250.000 (12). Por eso el resultado depende sobre todo de los incrementos de puja de la casa, no de precios aislados.
 
-Por año: 2023: 86 de 648 (13,3 %); 2024: 70 de 688 (10,2 %); 2025: 63 de 703 (9,0 %); 2026 (hasta septiembre): 59 de 634 (9,3 %).
+Por año: 2023: 86 de 648 (13,3 %); 2024: 70 de 688 (10,2 %); 2025: 63 de 703 (9,0 %); 2026 (hasta noviembre): 67 de 668 (10,0 %).
 
 ## 4. ¿Qué segmentos se ven más afectados?
 
@@ -43,9 +43,9 @@ Por año: 2023: 86 de 648 (13,3 %); 2024: 70 de 688 (10,2 %); 2025: 63 de 703 (9
 
 | Situación | Lotes vendidos | En alguna zona | % |
 |---|---:|---:|---:|
-| Fallecido después de 1926 (derechos patrimoniales vigentes: vida + 100 años) | 1.750 | 206 | 11,8 % |
-| Probablemente vivo (con año de nacimiento, sin año de muerte) | 795 | 62 | 7,8 % |
-| Sin datos del artista | 121 | 8 | 6,6 % |
+| Fallecido después de 1926 (derechos patrimoniales vigentes: vida + 100 años) | 1.767 | 212 | 12,0 % |
+| Probablemente vivo (con año de nacimiento, sin año de muerte) | 802 | 64 | 8,0 % |
+| Sin datos del artista | 131 | 8 | 6,1 % |
 | Fallecido antes de 1926 (dominio público) | 7 | 2 | no elegible |
 
 Los herederos de artistas de mediados del siglo XX (Tamayo, Coronel, Toledo, Rivera, Nishizawa, Zúñiga, Chucho Reyes) son los más expuestos. La razón es que sus obras se venden justo en los precios de 50.000 a 600.000 MXN. Los artistas vivos aparecen menos en las zonas porque gran parte de su obra se vende por debajo de 50.000 MXN.
@@ -54,14 +54,14 @@ Los herederos de artistas de mediados del siglo XX (Tamayo, Coronel, Toledo, Riv
 
 | Técnica | Lotes vendidos | En alguna zona | % |
 |---|---:|---:|---:|
-| Escultura | 314 | 45 | 14,3 % |
-| Obra sobre papel (tinta, acuarela, gouache, dibujo) | 528 | 75 | 14,2 % |
-| Pintura (óleo, acrílico, mixta) | 1.039 | 134 | 12,9 % |
+| Escultura | 319 | 46 | 14,4 % |
+| Obra sobre papel (tinta, acuarela, gouache, dibujo) | 538 | 76 | 14,1 % |
+| Pintura (óleo, acrílico, mixta) | 1.057 | 139 | 13,2 % |
 | Obra gráfica (litografía, serigrafía, grabado) | 685 | 17 | 2,5 % |
 
 La obra gráfica casi no se ve afectada porque se vende barata. La escultura y el dibujo de autores consagrados son los que más caen en las zonas.
 
-**Artistas con más lotes en zona:** DV1: Leonardo Nierman (13), Chucho Reyes (11), Horacio Rentería (7), Rufino Tamayo (5). DV2: Gustavo Montoya (8), Rafael Coronel (6), Francisco Toledo (5), Alejandro Santiago (5). DV3: Diego Rivera (3), y Rafael Coronel, Javier Marín y Rufino Tamayo con 2 cada uno.
+**Artistas con más lotes en zona:** DV1: Leonardo Nierman (13), Chucho Reyes (11), Horacio Rentería (7), Rufino Tamayo (5), Luis Nishizawa (4). DV2: Gustavo Montoya (8), Rafael Coronel (7), Francisco Toledo (5), Alejandro Santiago (5), Rufino Tamayo (4). DV3: Diego Rivera (3), Rafael Coronel (2), Javier Marín (2), Rufino Tamayo (2), Luis Nishizawa (2).
 
 ## 5. Casos con mayor diferencia porcentual
 
@@ -116,10 +116,10 @@ La obra gráfica casi no se ve afectada porque se vende barata. La escultura y e
 | Rolando Rojas | Sin título | s/d | 2023-08-24 | 220.000 | 4.400 | 6.000 | 1.600 | 26.7 % | [lote 171](https://live.mortonsubastas.com/en/online-auctions/morton-subastas/rolando-rojas-sin-t-tulo-firmado-leo-arena-y-cord-n-sobre-tela-150-x-100-cm-5190076) |
 | Raymundo Martínez | Bandera | s/d | 2023-05-25 | 220.000 | 4.400 | 6.000 | 1.600 | 26.7 % | [lote 33](https://live.mortonsubastas.com/en/online-auctions/morton-subastas/raymundo-mart-nez-bandera-firmado-acr-lico-sobre-tela-80-x-100-cm-4955839) |
 | Rolando Rojas | El hombre panal | s/d | 2026-09-24 | 220.000 | 4.400 | 6.000 | 1.600 | 26.7 % | [lote 103](https://live.mortonsubastas.com/en/online-auctions/morton-subastas/rolando-rojas-el-hombre-panal-1999-firmado-leo-y-tierra-sobre-tela-100-x-69-75-cm-con-certificado-9834384) |
+| Jazzamoart | La noche de Rembrandt | 2014 | 2026-11-26 | 220.000 | 4.400 | 6.000 | 1.600 | 26.7 % | [lote 47](https://live.mortonsubastas.com/en/online-auctions/morton-subastas/jazzamoart-la-noche-de-rembrandt-firmado-y-fechado-2014-al-frente-leo-sobre-tela-115-x-100-cm-10090043) |
 | Carmen Parra | Vocación de un destino minúsculo | s/d | 2023-11-16 | 230.000 | 4.600 | 6.000 | 1.400 | 23.3 % | [lote 6](https://live.mortonsubastas.com/en/online-auctions/morton-subastas/carmen-parra-vocaci-n-de-un-destino-min-sculo-firmado-y-fechado-siena-93-gouache-sobre-papel-55-5x75cm-c-u-con-constancia-pzas-4-5424169) |
 | Arnaldo Coen | El silencio del sol | s/d | 2025-05-29 | 230.000 | 4.600 | 6.000 | 1.400 | 23.3 % | [lote 7](https://live.mortonsubastas.com/en/online-auctions/morton-subastas/arnaldo-coen-el-silencio-del-sol-firmado-leo-sobre-tela-100-x-200-cm-7522049) |
 | Carmen Parra | Eternidad de lo efímero VI | s/d | 2024-03-14 | 230.000 | 4.600 | 6.000 | 1.400 | 23.3 % | [lote 279](https://live.mortonsubastas.com/en/online-auctions/morton-subastas/carmen-parra-eternidad-de-lo-ef-mero-vi-firmado-y-fechado-siena-93-gouache-sobre-papel-pol-ptico-55-x-75cm-c-u-constancia-pzas-4-5842938) |
-| Rolando Rojas | Sin título | s/d | 2023-11-16 | 240.000 | 4.800 | 6.000 | 1.200 | 20.0 % | [lote 201](https://live.mortonsubastas.com/en/online-auctions/morton-subastas/rolando-rojas-sin-t-tulo-firmado-leo-y-arena-sobre-tela-120-x-120-cm-5424364) |
 
 ### DV3
 | Artista | Obra | Año obra | Fecha venta | Martillo (MXN) | Regalía no acumulativa | Regalía límite tramo anterior | Diferencia | % | Fuente |
@@ -137,14 +137,30 @@ La lista completa, que incluye a los herederos de artistas fallecidos, está en 
 
 - **Todos los precios de este documento son de martillo.** En la página de cada lote, Morton indica "Sold Price excludes BP", es decir, que el precio no incluye la comisión del comprador.
 - Según los términos y condiciones de Morton, el comprador paga **el martillo, más una comisión del 25 %, más el 16 % de IVA sobre esa comisión**. Eso equivale a **1,29 veces el martillo**. Ojo: esos términos dicen "Última actualización: 5 de diciembre de 2014", así que la tasa de hoy puede ser otra. El CSV incluye esta estimación en la columna `precio_comprador_estimado_mxn`, que es un cálculo propio y no una cifra publicada por Morton.
-- Si la base fuera el precio total, las zonas se desplazan hacia martillos más bajos (por ejemplo, DV1 pasaría a martillos de unos 38.760 a 51.680 MXN) y los lotes afectados subirían a 437: **266 en DV1, 133 en DV2 y 38 en DV3**.
+- Si la base fuera el precio total, las zonas se desplazan hacia martillos más bajos (por ejemplo, DV1 pasaría a martillos de unos 38.760 a 51.680 MXN) y los lotes afectados subirían a 447: **267 en DV1, 141 en DV2 y 39 en DV3**.
 - Qué base es la correcta (martillo, martillo con comisión, o precio sin IVA) es una cuestión jurídica que este análisis no resuelve.
 
 ## 8. Verificación y limitaciones
 
-- **Fuente:** los datos los descargó este proyecto de `live.mortonsubastas.com` (la plataforma Bidsquare de Morton) y están guardados en la base del proyecto. Comprobé en la web una venta, Santiago Carbonell, *Figura tocada por la fragilidad de una nube*, y coincide: "Sold for MXN$650,000", 16-nov-2023, "Sold Price excludes BP". Para las ventas anteriores a 2024, la página muestra "Login for Price" a quien no tiene sesión iniciada. El precio sale de los datos estructurados (JSON-LD) de la propia página. **No volví a comprobar a mano los 278 lotes uno por uno.**
-- **Cobertura:** solo incluye las subastas de **arte** de Morton (en el periodo, 36 subastas). Quedan fuera las "Subastas de los Sábados" mixtas, que también venden alguna obra. **No hay datos de otras casas mexicanas** (por ejemplo, Louis C. Morton en otras líneas, u otras casas de Ciudad de México o Monterrey). Habría que descargarlas aparte.
+- **Fuente:** los datos los descargó este proyecto de `live.mortonsubastas.com` (la plataforma Bidsquare de Morton) y están guardados en la base del proyecto. Comprobé en la web una venta, Santiago Carbonell, *Figura tocada por la fragilidad de una nube*, y coincide: "Sold for MXN$650,000", 16-nov-2023, "Sold Price excludes BP". Para las ventas anteriores a 2024, la página muestra "Login for Price" a quien no tiene sesión iniciada. El precio sale de los datos estructurados (JSON-LD) de la propia página. También comprobé en la web el lote de Nishizawa, *Chani* (640.000 MXN, 26-nov-2026). **No volví a comprobar a mano los 286 lotes uno por uno.**
+- **Cobertura:** solo incluye las subastas de **arte** de Morton (en el periodo, 37 subastas). Quedan fuera las "Subastas de los Sábados" mixtas, que también venden alguna obra. Otras casas: ver apartado 9.
+- **Subasta del 26-nov-2026:** las páginas de detalle de sus lotes respondieron con bloqueo (403), así que el precio sale del catálogo. Para Mathias Goeritz (1915-1990) y Alejandro Santiago (1964-2013) Morton no dio años de vida en esa descarga; los puse a partir de datos biográficos conocidos y lo marqué en el CSV.
 - **Morton recicla direcciones web:** algunos enlaces llevan en la dirección el nombre de otro objeto (por ejemplo, "automovil-nissan-tsuru-2011") aunque el lote es una obra de arte. El enlace funciona y lleva al lote correcto. Es un defecto conocido de la web de Morton.
 - **"Probablemente vivo"** significa que Morton no publica año de muerte. No está comprobado uno por uno.
 - **Año de la obra:** sale solo cuando el título dice "Fechado/Fechada"; si no, aparece como "no consta en el título" o "s/d". La descripción completa del lote está en la página de origen.
 - **Lotes con varias piezas** (polípticos, carpetas) se tratan como una sola venta, igual que hace la casa.
+
+## 9. Otras casas de subastas mexicanas
+
+Busqué otras casas mexicanas que vendan arte y publiquen precios de adjudicación. Resultado:
+
+| Casa | Qué encontré | ¿Se pudo usar? |
+|---|---|---|
+| **Morton Subastas** (CDMX) | Resultados públicos lote a lote en live.mortonsubastas.com y también en LiveAuctioneers. | Sí, es la base de este análisis. |
+| **Subastas en México** (subastasenmexico.com) | Organiza subastas de arte presenciales y en línea (por ejemplo, 2 de abril de 2025 y "Maestras Contemporáneas", 28 de marzo de 2025). | No: la web rechaza la descarga automática (error 403). No pude ver si publica precios. |
+| **Casa de Subastas Matos** (CDMX) | La prensa la cita junto a Morton como casa activa. | No: no encontré una web que responda. |
+| **Bernardini Art Gallery and Auction House** (Querétaro) | Aparece en LiveAuctioneers con 6 catálogos, uno benéfico en CDMX (noviembre de 2024). | No revisado: volumen muy pequeño. |
+
+Conclusión: **en la práctica, Morton es la única casa mexicana con resultados públicos, lote a lote y verificables**. Para incluir otras casas haría falta revisarlas a mano en un navegador o pedirles los resultados directamente.
+
+Fuentes de este apartado: [Subastas en México: subastas de arte](https://www.subastasenmexico.com/subastas-de-arte/), [LiveAuctioneers: Bernardini](https://www.liveauctioneers.com/en-gb/auctioneer/6379/bernardini-art-gallery-and-auction-house/), [El Financiero: "Aumentan las pujas, no crecen las subastadoras"](https://www.elfinanciero.com.mx/after-office/aumentan-las-pujas-no-crecen-las-subastadoras/), [Morton: resultados](https://mortonsubastas.com/resultados).
